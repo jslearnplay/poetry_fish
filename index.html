@@ -1,0 +1,1875 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《漁歌子》數位江南水彩畫卷｜互動學習網頁</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper-bg: #faf7f0;
+      --paper-card: #fffdf9;
+      --ink-dark: #253439;
+      --ink-muted: #5c6f74;
+      --xisai-blue: #2e5c6e;
+      --xisai-light: #e7f1f4;
+      --bamboo-green: #4e8061;
+      --bamboo-light: #eaf4ee;
+      --peach-pink: #df8a92;
+      --peach-light: #fdf0f1;
+      --egret-white: #ffffff;
+      --gold-accent: #c59b5f;
+      --border-soft: rgba(46, 92, 110, 0.14);
+      --shadow-soft: 0 12px 32px rgba(37, 52, 57, 0.07);
+      --radius-lg: 20px;
+      --radius-md: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--paper-bg);
+      color: var(--ink-dark);
+      line-height: 1.75;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(223, 138, 146, 0.08) 0%, transparent 38%),
+        radial-gradient(circle at 88% 35%, rgba(78, 128, 97, 0.08) 0%, transparent 42%),
+        radial-gradient(circle at 50% 85%, rgba(46, 92, 110, 0.06) 0%, transparent 45%);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Noto Serif TC', serif;
+    }
+
+    /* 頂部導覽列 */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 247, 240, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 0.75rem 1.5rem;
+    }
+
+    .nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+      color: var(--xisai-blue);
+      font-family: 'Noto Serif TC', serif;
+      font-weight: 900;
+      font-size: 1.25rem;
+      letter-spacing: 0.08em;
+    }
+
+    .seal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: #b84a4a;
+      color: #fffdf9;
+      font-size: 0.85rem;
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(184, 74, 74, 0.25);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink-muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      transition: all 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      background: var(--xisai-light);
+      color: var(--xisai-blue);
+    }
+
+    /* Hero 卷首畫境 */
+    .hero {
+      position: relative;
+      padding: 4.5rem 1.5rem 3.5rem;
+      text-align: center;
+      overflow: hidden;
+      background: linear-gradient(180deg, #eaf2f0 0%, #f5f2e9 65%, var(--paper-bg) 100%);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    #hero-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 0.3rem 1rem;
+      border-radius: 999px;
+      background: rgba(255, 253, 249, 0.85);
+      border: 1px solid rgba(78, 128, 97, 0.28);
+      color: var(--bamboo-green);
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5.5vw, 3.6rem);
+      color: var(--xisai-blue);
+      letter-spacing: 0.18em;
+      margin-bottom: 0.4rem;
+      font-weight: 900;
+    }
+
+    .hero-author {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 1.15rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.15em;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-subtitle {
+      max-width: 620px;
+      margin: 0 auto;
+      color: var(--ink-muted);
+      font-size: 1rem;
+    }
+
+    /* 共用容器與區塊標題 */
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 2.2rem;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--bamboo-green);
+      background: var(--bamboo-light);
+      padding: 0.28rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 0.6rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.6rem, 3vw, 2.15rem);
+      color: var(--xisai-blue);
+      letter-spacing: 0.06em;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-header p {
+      color: var(--ink-muted);
+      max-width: 640px;
+      margin: 0 auto;
+      font-size: 0.96rem;
+    }
+
+    .card {
+      background: var(--paper-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+      padding: 2rem;
+    }
+
+    /* 模組一：插畫預留區 + 點字解意 */
+    .art-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 16px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #e5f0ec 0%, #f7efe8 55%, #e6eef2 100%);
+      border: 1px solid rgba(46, 92, 110, 0.18);
+      margin-bottom: 2rem;
+      box-shadow: inset 0 0 0 6px rgba(255, 253, 249, 0.7);
+    }
+
+    .art-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .art-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      text-align: center;
+      color: var(--xisai-blue);
+      background:
+        radial-gradient(circle at 20% 25%, rgba(223, 138, 146, 0.18), transparent 40%),
+        radial-gradient(circle at 80% 75%, rgba(78, 128, 97, 0.18), transparent 45%),
+        linear-gradient(180deg, #eef5f3 0%, #faf6ee 100%);
+    }
+
+    .art-fallback svg {
+      width: 120px;
+      height: 76px;
+      margin-bottom: 0.9rem;
+      opacity: 0.75;
+    }
+
+    .art-fallback .art-title {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.35rem;
+    }
+
+    .art-fallback .art-hint {
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      background: rgba(255, 253, 249, 0.8);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      border: 1px dashed rgba(46, 92, 110, 0.3);
+    }
+
+    .poem-stage {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .poem-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.2rem;
+      border-bottom: 1px dashed var(--border-soft);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      border: 1px solid var(--border-soft);
+      background: #fff;
+      color: var(--ink-dark);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(37, 52, 57, 0.08);
+    }
+
+    .btn-primary {
+      background: var(--xisai-blue);
+      color: #fff;
+      border-color: var(--xisai-blue);
+    }
+
+    .btn-primary:hover {
+      background: #244a59;
+    }
+
+    .btn-primary.playing {
+      background: #b84a4a;
+      border-color: #b84a4a;
+    }
+
+    .speed-group {
+      display: inline-flex;
+      background: #f1ede4;
+      padding: 3px;
+      border-radius: 999px;
+    }
+
+    .speed-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 0.82rem;
+      padding: 0.32rem 0.75rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .speed-btn.active {
+      background: #fff;
+      color: var(--xisai-blue);
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.07);
+    }
+
+    .poem-lines {
+      font-family: 'Noto Serif TC', serif;
+      font-size: clamp(1.5rem, 2.8vw, 2rem);
+      line-height: 2.35;
+      letter-spacing: 0.14em;
+      color: var(--ink-dark);
+      padding: 0.5rem 0 1.2rem;
+    }
+
+    .term {
+      display: inline-block;
+      cursor: pointer;
+      padding: 0 0.15rem;
+      border-radius: 8px;
+      border-bottom: 2px dashed rgba(46, 92, 110, 0.35);
+      transition: all 0.25s ease;
+    }
+
+    .term:hover,
+    .term.active-term {
+      background: var(--xisai-light);
+      color: var(--xisai-blue);
+      border-bottom-color: var(--xisai-blue);
+    }
+
+    /* 色彩尋寶光暈 */
+    .glow-white {
+      background: #eef6fa !important;
+      color: #1f4e63 !important;
+      box-shadow: 0 0 0 4px rgba(155, 202, 224, 0.45);
+      border-bottom-color: #4a90b0 !important;
+    }
+    .glow-pink {
+      background: #fde8eb !important;
+      color: #b64656 !important;
+      box-shadow: 0 0 0 4px rgba(223, 138, 146, 0.42);
+      border-bottom-color: #df8a92 !important;
+    }
+    .glow-cyan {
+      background: #e1f2f0 !important;
+      color: #1d6b66 !important;
+      box-shadow: 0 0 0 4px rgba(72, 160, 152, 0.35);
+      border-bottom-color: #2f8a83 !important;
+    }
+    .glow-green {
+      background: #e5f4e9 !important;
+      color: #2d6a43 !important;
+      box-shadow: 0 0 0 4px rgba(78, 128, 97, 0.38);
+      border-bottom-color: #4e8061 !important;
+    }
+
+    .color-hunt {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+      margin-top: 0.6rem;
+    }
+
+    .color-label {
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+      margin-right: 0.2rem;
+    }
+
+    .swatch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: #fff;
+      font-family: inherit;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .swatch-btn.active {
+      border-color: var(--ink-dark);
+      font-weight: 700;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      display: inline-block;
+      border: 1px solid rgba(0, 0, 0, 0.15);
+    }
+
+    .translation-box {
+      margin-top: 1.2rem;
+      padding: 1.1rem 1.3rem;
+      border-radius: var(--radius-md);
+      background: #f6f2e8;
+      border-left: 4px solid var(--bamboo-green);
+      font-size: 0.95rem;
+      color: var(--ink-dark);
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .translation-box.open {
+      display: block;
+    }
+
+    /* 註釋卡片 */
+    .note-panel {
+      background: linear-gradient(180deg, #fcfaf4 0%, #f5f0e4 100%);
+      border: 1px solid rgba(197, 155, 95, 0.32);
+      border-radius: 16px;
+      padding: 1.6rem;
+      min-height: 255px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .note-badge {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #8f6b32;
+      background: rgba(197, 155, 95, 0.18);
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    .note-word {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: var(--xisai-blue);
+      margin-bottom: 0.25rem;
+    }
+
+    .note-zhuyin {
+      font-size: 0.92rem;
+      color: var(--bamboo-green);
+      font-weight: 500;
+      margin-bottom: 0.8rem;
+    }
+
+    .note-desc {
+      font-size: 0.95rem;
+      color: var(--ink-dark);
+      margin-bottom: 0.8rem;
+    }
+
+    .note-tip {
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      padding-top: 0.75rem;
+      border-top: 1px dashed rgba(46, 92, 110, 0.2);
+    }
+
+    /* 模組二：詞牌密碼與接力 */
+    .rhythm-box {
+      margin-bottom: 2.2rem;
+    }
+
+    .rhythm-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .meta-pill {
+      background: var(--xisai-light);
+      color: var(--xisai-blue);
+      padding: 0.35rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .rhythm-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      align-items: center;
+    }
+
+    .rhythm-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .row-count {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      width: 48px;
+      text-align: right;
+      margin-right: 0.25rem;
+    }
+
+    .char-tile {
+      width: 44px;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      background: #f8f5ec;
+      border: 1px solid rgba(46, 92, 110, 0.2);
+      font-family: 'Noto Serif TC', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--ink-dark);
+      position: relative;
+      transition: transform 0.2s ease;
+    }
+
+    .char-tile:hover {
+      transform: translateY(-2px);
+    }
+
+    .char-tile.rhyme {
+      background: var(--peach-light);
+      border-color: var(--peach-pink);
+      color: #a93f4b;
+    }
+
+    .char-tile.rhyme::after {
+      content: '韻';
+      position: absolute;
+      top: -8px;
+      right: -6px;
+      font-family: 'Noto Sans TC', sans-serif;
+      font-size: 0.65rem;
+      background: #c95d69;
+      color: #fff;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .char-tile.short-pair {
+      background: var(--bamboo-light);
+      border-color: rgba(78, 128, 97, 0.35);
+      color: #2b593d;
+    }
+
+    .poet-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+
+    .poet-tab {
+      border: 1px solid var(--border-soft);
+      background: #f5f2ea;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 0.6rem 1.3rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .poet-tab.active {
+      background: var(--xisai-blue);
+      color: #fff;
+      border-color: var(--xisai-blue);
+      box-shadow: 0 6px 16px rgba(46, 92, 110, 0.22);
+    }
+
+    .poet-card {
+      background: #fcfaf5;
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 1.8rem;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .poet-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .poet-name {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--xisai-blue);
+    }
+
+    .poet-role {
+      font-size: 0.84rem;
+      color: var(--bamboo-green);
+      background: var(--bamboo-light);
+      padding: 0.25rem 0.8rem;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .poet-verse {
+      font-family: 'Noto Serif TC', serif;
+      font-size: clamp(1.2rem, 2.2vw, 1.45rem);
+      line-height: 2;
+      letter-spacing: 0.1em;
+      color: var(--ink-dark);
+      padding: 1.1rem 1.3rem;
+      background: #fff;
+      border-radius: 12px;
+      border-left: 4px solid var(--xisai-blue);
+      margin-bottom: 1.1rem;
+    }
+
+    .poet-feature {
+      font-size: 0.96rem;
+      color: var(--ink-dark);
+      background: rgba(231, 241, 244, 0.55);
+      padding: 1rem 1.2rem;
+      border-radius: 12px;
+    }
+
+    .poet-feature strong {
+      color: var(--xisai-blue);
+    }
+
+    /* 模組三：跨時空雙境切換（漁歌子 vs 江雪） */
+    .dual-realm {
+      position: relative;
+      border-radius: var(--radius-lg);
+      padding: 2.2rem;
+      overflow: hidden;
+      transition: background 0.6s ease, color 0.6s ease, border-color 0.6s ease;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .dual-realm.spring-mode {
+      background: linear-gradient(135deg, #eef6f0 0%, #fcf4f2 52%, #edf5f7 100%);
+      border: 1px solid rgba(78, 128, 97, 0.25);
+      color: var(--ink-dark);
+    }
+
+    .dual-realm.snow-mode {
+      background: linear-gradient(135deg, #27343e 0%, #3a4a57 55%, #1e2830 100%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #eef3f7;
+    }
+
+    #realm-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .realm-inner {
+      position: relative;
+      z-index: 2;
+    }
+
+    .realm-switch-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 2rem;
+    }
+
+    .realm-switch {
+      display: inline-flex;
+      padding: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(46, 92, 110, 0.18);
+      backdrop-filter: blur(8px);
+    }
+
+    .snow-mode .realm-switch {
+      background: rgba(15, 23, 30, 0.55);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .realm-btn {
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 0.55rem 1.35rem;
+      border-radius: 999px;
+      cursor: pointer;
+      color: var(--ink-muted);
+      transition: all 0.3s ease;
+    }
+
+    .snow-mode .realm-btn {
+      color: #b7c6d2;
+    }
+
+    .realm-btn.active-spring {
+      background: var(--bamboo-green);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(78, 128, 97, 0.3);
+    }
+
+    .realm-btn.active-snow {
+      background: #dce7ef;
+      color: #1f2b34;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+    }
+
+    .realm-hero-poem {
+      text-align: center;
+      margin-bottom: 1.8rem;
+    }
+
+    .realm-hero-poem h3 {
+      font-size: 1.55rem;
+      margin-bottom: 0.3rem;
+      letter-spacing: 0.1em;
+    }
+
+    .realm-hero-poem .realm-lines {
+      font-family: 'Noto Serif TC', serif;
+      font-size: clamp(1.2rem, 2.4vw, 1.55rem);
+      letter-spacing: 0.12em;
+      line-height: 2;
+      margin-top: 0.5rem;
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 1rem;
+    }
+
+    .compare-item {
+      padding: 1.15rem;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(46, 92, 110, 0.12);
+      transition: all 0.4s ease;
+    }
+
+    .snow-mode .compare-item {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .compare-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--bamboo-green);
+      margin-bottom: 0.35rem;
+    }
+
+    .snow-mode .compare-label {
+      color: #a8c7dc;
+    }
+
+    .compare-val {
+      font-size: 0.94rem;
+      font-weight: 500;
+    }
+
+    /* 模組四：素養闖關區 */
+    .quiz-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .quiz-progress-text {
+      font-weight: 700;
+      color: var(--xisai-blue);
+      font-size: 0.95rem;
+    }
+
+    .quiz-score-badge {
+      background: var(--peach-light);
+      color: #a93f4b;
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: #ece7dc;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1.6rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--bamboo-green), var(--xisai-blue));
+      width: 20%;
+      transition: width 0.35s ease;
+    }
+
+    .quiz-category {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--xisai-blue);
+      background: var(--xisai-light);
+      padding: 0.22rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.8rem;
+    }
+
+    .quiz-question {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--ink-dark);
+      margin-bottom: 1.3rem;
+      line-height: 1.7;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .option-btn {
+      text-align: left;
+      padding: 0.95rem 1.2rem;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-soft);
+      background: #fff;
+      font-family: inherit;
+      font-size: 0.96rem;
+      line-height: 1.6;
+      color: var(--ink-dark);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--xisai-blue);
+      background: #f5f9fa;
+      transform: translateX(3px);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-letter {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #f0ece2;
+      color: var(--xisai-blue);
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    .option-btn.correct {
+      background: #e9f6ee;
+      border-color: #3f8a5b;
+      color: #1f5133;
+    }
+
+    .option-btn.correct .option-letter {
+      background: #3f8a5b;
+      color: #fff;
+    }
+
+    .option-btn.wrong {
+      background: #fdeeee;
+      border-color: #cf5656;
+      color: #8c2626;
+    }
+
+    .option-btn.wrong .option-letter {
+      background: #cf5656;
+      color: #fff;
+    }
+
+    .quiz-feedback {
+      display: none;
+      padding: 1.15rem 1.3rem;
+      border-radius: 12px;
+      margin-bottom: 1.2rem;
+      font-size: 0.94rem;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .quiz-feedback.show {
+      display: block;
+    }
+
+    .quiz-feedback.ok {
+      background: #edf7f1;
+      border-left: 4px solid #3f8a5b;
+    }
+
+    .quiz-feedback.no {
+      background: #fdf2f2;
+      border-left: 4px solid #cf5656;
+    }
+
+    .quiz-nav {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .quiz-result {
+      text-align: center;
+      padding: 1.5rem 1rem;
+      display: none;
+    }
+
+    .quiz-result.show {
+      display: block;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .result-score {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 3rem;
+      font-weight: 900;
+      color: var(--xisai-blue);
+      margin: 0.5rem 0;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 2.5rem 1.5rem 3.5rem;
+      color: var(--ink-muted);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border-soft);
+      margin-top: 2rem;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 820px) {
+      .poem-stage {
+        grid-template-columns: 1fr;
+      }
+      .card, .dual-realm {
+        padding: 1.4rem;
+      }
+      .char-tile {
+        width: 36px;
+        height: 36px;
+        font-size: 1.08rem;
+      }
+      .row-count {
+        width: 100%;
+        text-align: center;
+        margin: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 頂部導覽 -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="#" class="nav-brand">
+        <span class="seal">漁</span>
+        <span>《漁歌子》畫卷</span>
+      </a>
+      <div class="nav-links">
+        <a href="#module-poem">詩境解意</a>
+        <a href="#module-rhythm">詞牌接力</a>
+        <a href="#module-compare">春雨與寒雪</a>
+        <a href="#module-quiz">素養闖關</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero 卷首 -->
+  <header class="hero">
+    <canvas id="hero-canvas"></canvas>
+    <div class="hero-content">
+      <div class="hero-badge">數位江南水彩畫卷・唐詞賞析</div>
+      <h1>漁歌子</h1>
+      <div class="hero-author">【唐】張志和</div>
+      <p class="hero-subtitle">
+        短短二十七字，勾勒白鷺、桃花、青笠與綠簑。輕點詞句、聆聽韻律，一起走進千年前斜風細雨中的自在江畔。
+      </p>
+    </div>
+  </header>
+
+  <main>
+    <!-- 模組一：沉浸式詩境與點字解意 -->
+    <section id="module-poem" class="container">
+      <div class="section-header">
+        <span class="section-tag">模組一・沉浸詩境</span>
+        <h2>詩中有畫，點字解意</h2>
+        <p>點擊下方詞句中的虛線詞彙查看注音與釋義，或按下「色彩尋寶」發掘張志和藏在詞裡的春日調色盤。</p>
+      </div>
+
+      <div class="card">
+        <!-- 吉卜力水彩插畫預留區（無上傳按鈕） -->
+        <div class="art-frame">
+          <img
+            src="yugezi.jpg"
+            alt="《漁歌子》吉卜力水彩意境插畫"
+            onerror="this.style.display='none'; document.getElementById('art-fallback').style.display='flex';"
+          />
+          <div id="art-fallback" class="art-fallback">
+            <svg viewBox="0 0 140 85" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M10 68 Q40 22 72 48 T130 58 L130 78 L10 78 Z" fill="#9bc0b4" opacity="0.55"/>
+              <path d="M35 72 Q72 30 112 65 L112 78 L35 78 Z" fill="#5e917d" opacity="0.45"/>
+              <path d="M22 74 Q70 66 118 74" stroke="#2e5c6e" stroke-width="2" stroke-linecap="round"/>
+              <path d="M84 67 L106 67 L102 72 L88 72 Z" fill="#6b5848"/>
+              <path d="M44 26 Q49 20 54 25 Q59 20 64 26" stroke="#2e5c6e" stroke-width="2" stroke-linecap="round" fill="none"/>
+              <circle cx="28" cy="24" r="5" fill="#df8a92" opacity="0.65"/>
+              <circle cx="116" cy="28" r="4" fill="#df8a92" opacity="0.5"/>
+            </svg>
+            <div class="art-title">《漁歌子》吉卜力水彩意境插畫預留區</div>
+            <div class="art-hint">將插畫圖片命名為 yugezi.jpg 並放在與本網頁相同資料夾即可顯示</div>
+          </div>
+        </div>
+
+        <div class="poem-stage">
+          <!-- 左側：朗讀控制 + 互動原文 + 色彩尋寶 -->
+          <div>
+            <div class="poem-controls">
+              <button id="tts-btn" class="btn btn-primary" type="button">
+                <span>▶</span> <span id="tts-label">朗讀全詞</span>
+              </button>
+              <div class="speed-group" role="group" aria-label="朗讀語速">
+                <button class="speed-btn" data-rate="0.7" type="button">慢速跟讀</button>
+                <button class="speed-btn active" data-rate="0.95" type="button">正常韻味</button>
+              </div>
+              <button id="toggle-trans-btn" class="btn" type="button">顯示白話翻譯</button>
+            </div>
+
+            <div class="poem-lines" id="poem-text">
+              <div>
+                <span class="term" data-key="xisai">西塞山</span>前<span class="term" data-key="bailu" data-color="white">白鷺</span>飛，
+              </div>
+              <div>
+                <span class="term" data-key="taohua" data-color="pink">桃花</span>流水<span class="term" data-key="guiyu">鱖魚</span>肥。
+              </div>
+              <div>
+                <span class="term" data-key="ruoli" data-color="cyan">青箬笠</span>，<span class="term" data-key="suoyi" data-color="green">綠簑衣</span>，
+              </div>
+              <div>
+                <span class="term" data-key="xiefeng">斜風細雨</span><span class="term" data-key="buxugui">不須歸</span>。
+              </div>
+            </div>
+
+            <div class="color-hunt">
+              <span class="color-label">色彩尋寶：</span>
+              <button class="swatch-btn" data-color="white" type="button"><span class="dot" style="background:#f8fcff;"></span>白</button>
+              <button class="swatch-btn" data-color="pink" type="button"><span class="dot" style="background:#f2a6ae;"></span>粉紅</button>
+              <button class="swatch-btn" data-color="cyan" type="button"><span class="dot" style="background:#56a39c;"></span>青</button>
+              <button class="swatch-btn" data-color="green" type="button"><span class="dot" style="background:#5a966f;"></span>綠</button>
+              <button class="swatch-btn" data-color="all" type="button">全部點亮</button>
+            </div>
+
+            <div id="translation-box" class="translation-box">
+              <strong>白話翻譯：</strong>西塞山前，白鷺在天空中自由飛翔；江邊桃花盛開、春水漲滿，水裡的鱖魚正肥美。頭戴青色的竹笠，身披綠色的簑衣，就算在微風細雨之中，我也不想回家呢！
+            </div>
+          </div>
+
+          <!-- 右側：宣紙註釋卡 -->
+          <aside class="note-panel" id="note-panel">
+            <span class="note-badge">點字解意小卡</span>
+            <div class="note-word" id="note-word">西塞山</div>
+            <div class="note-zhuyin" id="note-zhuyin">ㄒㄧ　ㄙㄞˋ　ㄕㄢ</div>
+            <div class="note-desc" id="note-desc">位於今浙江省湖州市吳興區西面，是風景秀麗的江南水鄉名山。</div>
+            <div class="note-tip" id="note-tip">💡 畫面視角從遠方的「靜山」展開，襯托前方展翅高飛的白鷺，呈現動靜相襯的美感。</div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 模組二：詞牌密碼與千年填詞接力 -->
+    <section id="module-rhythm" class="container">
+      <div class="section-header">
+        <span class="section-tag">模組二・詞牌密碼</span>
+        <h2>27 字節奏與千年填詞接力</h2>
+        <p>《漁歌子》原是張志和自度曲，後來成為經典詞牌。看看這組「7－7－3－3－7」的音樂密碼，如何吸引後代大文豪接力創作。</p>
+      </div>
+
+      <div class="card">
+        <div class="rhythm-box">
+          <div class="rhythm-meta">
+            <span class="meta-pill">體製：單調小令（27字）</span>
+            <span class="meta-pill">句式：7 － 7 － 3 － 3 － 7</span>
+            <span class="meta-pill">押韻：第 1、2、4、5 句押平聲韻</span>
+          </div>
+
+          <div class="rhythm-grid">
+            <div class="rhythm-row">
+              <span class="row-count">7 字</span>
+              <span class="char-tile">西</span><span class="char-tile">塞</span><span class="char-tile">山</span><span class="char-tile">前</span><span class="char-tile">白</span><span class="char-tile">鷺</span><span class="char-tile rhyme">飛</span>
+            </div>
+            <div class="rhythm-row">
+              <span class="row-count">7 字</span>
+              <span class="char-tile">桃</span><span class="char-tile">花</span><span class="char-tile">流</span><span class="char-tile">水</span><span class="char-tile">鱖</span><span class="char-tile">魚</span><span class="char-tile rhyme">肥</span>
+            </div>
+            <div class="rhythm-row">
+              <span class="row-count">3＋3 字</span>
+              <span class="char-tile short-pair">青</span><span class="char-tile short-pair">箬</span><span class="char-tile short-pair">笠</span>
+              <span style="width:12px;"></span>
+              <span class="char-tile short-pair">綠</span><span class="char-tile short-pair">簑</span><span class="char-tile rhyme">衣</span>
+            </div>
+            <div class="rhythm-row">
+              <span class="row-count">7 字</span>
+              <span class="char-tile">斜</span><span class="char-tile">風</span><span class="char-tile">細</span><span class="char-tile">雨</span><span class="char-tile">不</span><span class="char-tile">須</span><span class="char-tile rhyme">歸</span>
+            </div>
+          </div>
+        </div>
+
+        <hr style="border:none; border-top:1px dashed var(--border-soft); margin: 2rem 0;" />
+
+        <div style="text-align:center; margin-bottom:1.2rem;">
+          <h3 style="color:var(--xisai-blue); font-size:1.3rem; margin-bottom:0.35rem;">三大名家《漁歌子》填詞接力</h3>
+          <p style="font-size:0.92rem; color:var(--ink-muted);">點擊下方詞人標籤，欣賞同一組詞牌密碼在不同時代寫出的風景與心境。</p>
+        </div>
+
+        <div class="poet-tabs" id="poet-tabs">
+          <button class="poet-tab active" data-poet="zhang" type="button">【唐】張松齡</button>
+          <button class="poet-tab" data-poet="su" type="button">【北宋】蘇軾</button>
+          <button class="poet-tab" data-poet="zhu" type="button">【南宋】朱敦儒</button>
+        </div>
+
+        <div class="poet-card" id="poet-display"></div>
+      </div>
+    </section>
+
+    <!-- 模組三：跨時空雙境切換 -->
+    <section id="module-compare" class="container">
+      <div class="section-header">
+        <span class="section-tag">模組三・跨文本對讀</span>
+        <h2>江畔的兩種靈魂：《漁歌子》vs.〈江雪〉</h2>
+        <p>同樣身穿簑衣、頭戴斗笠在江邊垂釣，點擊下方開關，瞬間切換春雨與寒雪兩種截然不同的心境世界。</p>
+      </div>
+
+      <div id="dual-realm" class="dual-realm spring-mode">
+        <canvas id="realm-canvas"></canvas>
+        <div class="realm-inner">
+          <div class="realm-switch-wrap">
+            <div class="realm-switch">
+              <button id="btn-spring" class="realm-btn active-spring" type="button">🌸 春雨・張志和《漁歌子》</button>
+              <button id="btn-snow" class="realm-btn" type="button">❄️ 寒雪・柳宗元〈江雪〉</button>
+            </div>
+          </div>
+
+          <div class="realm-hero-poem" id="realm-poem"></div>
+          <div class="compare-grid" id="realm-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 模組四：素養闖關挑戰區 -->
+    <section id="module-quiz" class="container">
+      <div class="section-header">
+        <span class="section-tag">模組四・素養闖關</span>
+        <h2>《漁歌子》閱讀素養大挑戰</h2>
+        <p>結合詞牌格律實作、三大名家賞析、兄弟唱和與博物館策展情境，共 5 道精選素養題等你來破關！</p>
+      </div>
+
+      <div class="card">
+        <div id="quiz-active">
+          <div class="quiz-top">
+            <span class="quiz-progress-text" id="quiz-progress-text">第 1 題 ／ 共 5 題</span>
+            <span class="quiz-score-badge" id="quiz-score-badge">目前得分：0 分</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+
+          <span class="quiz-category" id="quiz-category"></span>
+          <div class="quiz-question" id="quiz-question"></div>
+          <div class="quiz-options" id="quiz-options"></div>
+          <div class="quiz-feedback" id="quiz-feedback"></div>
+          <div class="quiz-nav">
+            <button id="next-btn" class="btn btn-primary" type="button" style="display:none;">下一題 →</button>
+          </div>
+        </div>
+
+        <div id="quiz-result" class="quiz-result">
+          <span class="section-tag">闖關完成</span>
+          <h3 style="font-size:1.5rem; color:var(--xisai-blue); margin-top:0.5rem;">你的《漁歌子》素養戰績</h3>
+          <div class="result-score" id="final-score">100 分</div>
+          <p id="result-comment" style="max-width:520px; margin:0 auto 1.5rem; color:var(--ink-muted);"></p>
+          <button id="restart-btn" class="btn btn-primary" type="button">↻ 重新挑戰</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    《漁歌子》數位江南水彩畫卷互動學習網頁｜唐・張志和
+  </footer>
+
+  <script>
+    /* ============================
+       1. 模組一：點字解意、色彩尋寶、朗讀
+       ============================ */
+    const termData = {
+      xisai: {
+        word: '西塞山',
+        zhuyin: 'ㄒㄧ　ㄙㄞˋ　ㄕㄢ',
+        desc: '位於今浙江省湖州市吳興區西面，是風景秀麗的江南水鄉名山。',
+        tip: '💡 畫面視角從遠方的「靜山」展開，襯托前方展翅高飛的白鷺，呈現動靜相襯的美感。'
+      },
+      bailu: {
+        word: '白鷺',
+        zhuyin: 'ㄅㄞˊ　ㄌㄨˋ',
+        desc: '羽毛潔白的水鳥，常在水邊棲息或低空飛翔。',
+        tip: '🎨 詞中的第一抹色彩「白」，在高空輕盈掠過，讓畫面瞬間活了起來。'
+      },
+      taohua: {
+        word: '桃花流水',
+        zhuyin: 'ㄊㄠˊ　ㄏㄨㄚ　ㄌㄧㄡˊ　ㄕㄨㄟˇ',
+        desc: '指仲春時節桃花盛開、春水漲滿的景象，古稱「桃花汛」。',
+        tip: '🎨 桃花的「粉紅」點亮了整條江岸，也精準點出這首詞的季節是生機盎然的春天。'
+      },
+      guiyu: {
+        word: '鱖魚',
+        zhuyin: 'ㄍㄨㄟˋ　ㄩˊ',
+        desc: '又稱桂魚，肉質細嫩鮮美，春天桃花盛開、河水上漲時最為肥美。',
+        tip: '💡 鏡頭從高空的飛鳥拉近到水中的肥魚，展現遠近結合的空間層次。'
+      },
+      ruoli: {
+        word: '青箬笠',
+        zhuyin: 'ㄑㄧㄥ　ㄖㄨㄛˋ　ㄌㄧˋ',
+        desc: '用青色竹葉或竹篾編成的寬邊斗笠，用來遮陽擋雨。',
+        tip: '🎵 與「綠簑衣」構成輕快的三字句對仗，節奏活潑俐落，並增添「青」的色彩。'
+      },
+      suoyi: {
+        word: '綠簑衣',
+        zhuyin: 'ㄌㄩˋ　ㄙㄨㄛ　ㄧ',
+        desc: '用草或棕櫚葉編織而成的傳統防雨衣具。',
+        tip: '🎨 披上「綠」色簑衣的漁翁，幾乎與江南春天的山水草木融為一體。'
+      },
+      xiefeng: {
+        word: '斜風細雨',
+        zhuyin: 'ㄒㄧㄝˊ　ㄈㄥ　ㄒㄧˋ　ㄩˇ',
+        desc: '微風輕輕吹拂、細雨斜斜飄落的江南春雨景致。',
+        tip: '💡 並非狂風暴雨，而是帶著詩意與微涼氣息的細雨，讓人流連忘返。'
+      },
+      buxugui: {
+        word: '不須歸',
+        zhuyin: 'ㄅㄨˋ　ㄒㄩ　ㄍㄨㄟ',
+        desc: '不需要回家。因為沉醉在眼前的山水美景與悠閒心境中，連家都不想回了。',
+        tip: '✨ 全詞靈魂所在！展現張志和淡泊名利、與自然合一的豁達隱逸情懷。'
+      }
+    };
+
+    const terms = document.querySelectorAll('.term');
+    const noteWord = document.getElementById('note-word');
+    const noteZhuyin = document.getElementById('note-zhuyin');
+    const noteDesc = document.getElementById('note-desc');
+    const noteTip = document.getElementById('note-tip');
+
+    terms.forEach(el => {
+      el.addEventListener('click', () => {
+        terms.forEach(t => t.classList.remove('active-term'));
+        el.classList.add('active-term');
+        const info = termData[el.dataset.key];
+        if (info) {
+          noteWord.textContent = info.word;
+          noteZhuyin.textContent = info.zhuyin;
+          noteDesc.textContent = info.desc;
+          noteTip.textContent = info.tip;
+        }
+      });
+    });
+
+    // 色彩尋寶
+    const swatchBtns = document.querySelectorAll('.swatch-btn');
+    const colorMap = {
+      white: 'glow-white',
+      pink: 'glow-pink',
+      cyan: 'glow-cyan',
+      green: 'glow-green'
+    };
+
+    swatchBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.color;
+        const alreadyActive = btn.classList.contains('active');
+        swatchBtns.forEach(b => b.classList.remove('active'));
+        terms.forEach(t => t.classList.remove('glow-white', 'glow-pink', 'glow-cyan', 'glow-green'));
+
+        if (alreadyActive) return;
+        btn.classList.add('active');
+
+        if (target === 'all') {
+          terms.forEach(t => {
+            if (t.dataset.color) t.classList.add(colorMap[t.dataset.color]);
+          });
+        } else {
+          terms.forEach(t => {
+            if (t.dataset.color === target) {
+              t.classList.add(colorMap[target]);
+              t.click();
+            }
+          });
+        }
+      });
+    });
+
+    // 顯示／隱藏翻譯
+    const transBtn = document.getElementById('toggle-trans-btn');
+    const transBox = document.getElementById('translation-box');
+    transBtn.addEventListener('click', () => {
+      const open = transBox.classList.toggle('open');
+      transBtn.textContent = open ? '收合白話翻譯' : '顯示白話翻譯';
+    });
+
+    // 語音朗讀（支援語速切換）
+    let currentRate = 0.95;
+    let isSpeaking = false;
+    const ttsBtn = document.getElementById('tts-btn');
+    const ttsLabel = document.getElementById('tts-label');
+    const speedBtns = document.querySelectorAll('.speed-btn');
+
+    speedBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        speedBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentRate = parseFloat(btn.dataset.rate);
+        if (isSpeaking) {
+          stopSpeech();
+          speakPoem();
+        }
+      });
+    });
+
+    function stopSpeech() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      isSpeaking = false;
+      ttsBtn.classList.remove('playing');
+      ttsBtn.firstElementChild.textContent = '▶';
+      ttsLabel.textContent = '朗讀全詞';
+    }
+
+    function speakPoem() {
+      if (!('speechSynthesis' in window)) {
+        alert('您的瀏覽器目前不支援語音朗讀功能。');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const text = '漁歌子，唐，張志和。西塞山前白鷺飛，桃花流水鱖魚肥。青箬笠，綠簑衣，斜風細雨不須歸。';
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'zh-TW';
+      utter.rate = currentRate;
+      const voices = window.speechSynthesis.getVoices();
+      const twVoice = voices.find(v => v.lang.includes('zh-TW')) || voices.find(v => v.lang.includes('zh'));
+      if (twVoice) utter.voice = twVoice;
+
+      utter.onstart = () => {
+        isSpeaking = true;
+        ttsBtn.classList.add('playing');
+        ttsBtn.firstElementChild.textContent = '■';
+        ttsLabel.textContent = '停止朗讀';
+      };
+      utter.onend = stopSpeech;
+      utter.onerror = stopSpeech;
+      window.speechSynthesis.speak(utter);
+    }
+
+    ttsBtn.addEventListener('click', () => {
+      if (isSpeaking) stopSpeech();
+      else speakPoem();
+    });
+
+    /* ============================
+       2. 模組二：三大名家接力分頁
+       ============================ */
+    const poets = {
+      zhang: {
+        name: '【唐】張松齡',
+        role: '溫馨的「勸回家」兄弟唱和',
+        verse: '樂是風波釣是閒，草堂松徑已勝攀。<br>太湖水，洞庭山，狂風浪起且須還。',
+        feature: '張志和的哥哥擔心弟弟淋雨漂泊，用同詞牌勸他回家。末句以「狂風浪起且須還」幽默回應弟弟的「不須歸」，是文學史上溫馨的兄弟唱和。'
+      },
+      su: {
+        name: '【北宋】蘇軾',
+        role: '秋日蘆花洲的灑脫笛聲',
+        verse: '荻花洲裡荻花秋，蘆花灘上有扁舟。<br>堤畔柳，岸邊鷗，一聲長笛水雲流。',
+        feature: '依照原詞牌格律填寫，將春雨桃花改寫為秋日蘆花洲。末句「一聲長笛水雲流」彷彿連天上的雲和水都隨笛聲流動，充滿蘇東坡特有的開闊灑脫。'
+      },
+      zhu: {
+        name: '【南宋】朱敦儒',
+        role: '隨遇而安的隱逸日常',
+        verse: '釣得魚兒不識名，換將酒去醉還醒。<br>紅日晚，白沙明，蘆花深處一舟橫。',
+        feature: '釣到連名字都叫不出的魚，拿去換酒喝、醉了再睡醒。這種完全不在乎得失、隨遇而安的日常，正是張志和隱逸精神在宋代的完美延續。'
+      }
+    };
+
+    const poetDisplay = document.getElementById('poet-display');
+    const poetTabs = document.querySelectorAll('.poet-tab');
+
+    function renderPoet(key) {
+      const p = poets[key];
+      poetDisplay.innerHTML = `
+        <div class="poet-top">
+          <div class="poet-name">${p.name}《漁歌子》</div>
+          <span class="poet-role">${p.role}</span>
+        </div>
+        <div class="poet-verse">${p.verse}</div>
+        <div class="poet-feature"><strong>賞析特色：</strong>${p.feature}</div>
+      `;
+    }
+
+    poetTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        poetTabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        renderPoet(tab.dataset.poet);
+      });
+    });
+    renderPoet('zhang');
+
+    /* ============================
+       3. 模組三：春雨 vs 寒雪雙境切換
+       ============================ */
+    const realmData = {
+      spring: {
+        title: '《漁歌子》【唐】張志和',
+        lines: '西塞山前白鷺飛，桃花流水鱖魚肥。<br>青箬笠，綠簑衣，斜風細雨不須歸。',
+        items: [
+          { label: '文體形式', val: '詞（單調小令，長短句共 27 字）' },
+          { label: '季節與天氣', val: '仲春時節，桃花開、斜風細雨' },
+          { label: '畫面色彩', val: '五彩繽紛（白鷺、紅桃、青笠、綠簑）' },
+          { label: '周邊生機', val: '熱鬧蓬勃（飛鳥、春水、肥魚）' },
+          { label: '核心心境', val: '主動歸隱、閒適自得，與自然融為一體' }
+        ]
+      },
+      snow: {
+        title: '〈江雪〉【唐】柳宗元',
+        lines: '千山鳥飛絕，萬徑人蹤滅。<br>孤舟簑笠翁，獨釣寒江雪。',
+        items: [
+          { label: '文體形式', val: '詩（五言絕句，共 20 字）' },
+          { label: '季節與天氣', val: '嚴冬大雪紛飛，天寒地凍' },
+          { label: '畫面色彩', val: '極簡黑白（純白天地與孤舟剪影）' },
+          { label: '周邊生機', val: '萬籟俱寂（鳥飛絕、人蹤滅）' },
+          { label: '核心心境', val: '遭貶後的孤寂高潔，堅守不屈風骨' }
+        ]
+      }
+    };
+
+    const dualRealm = document.getElementById('dual-realm');
+    const realmPoem = document.getElementById('realm-poem');
+    const realmGrid = document.getElementById('realm-grid');
+    const btnSpring = document.getElementById('btn-spring');
+    const btnSnow = document.getElementById('btn-snow');
+    let realmMode = 'spring';
+
+    function renderRealm(mode) {
+      realmMode = mode;
+      const d = realmData[mode];
+      dualRealm.classList.toggle('spring-mode', mode === 'spring');
+      dualRealm.classList.toggle('snow-mode', mode === 'snow');
+      btnSpring.classList.toggle('active-spring', mode === 'spring');
+      btnSnow.classList.toggle('active-snow', mode === 'snow');
+
+      realmPoem.innerHTML = `
+        <h3>${d.title}</h3>
+        <div class="realm-lines">${d.lines}</div>
+      `;
+      realmGrid.innerHTML = d.items.map(it => `
+        <div class="compare-item">
+          <div class="compare-label">${it.label}</div>
+          <div class="compare-val">${it.val}</div>
+        </div>
+      `).join('');
+    }
+
+    btnSpring.addEventListener('click', () => renderRealm('spring'));
+    btnSnow.addEventListener('click', () => renderRealm('snow'));
+    renderRealm('spring');
+
+    /* ============================
+       4. 模組四：素養闖關挑戰區
+       ============================ */
+    const quizData = [
+      {
+        category: '詞牌密碼實作',
+        question: '老師展示了《漁歌子》的字數密碼「7－7－3－3－7」，請同學創作一首描寫「校園下課時光」的小令（須符合字數結構，且第 1、2、4、5 句句尾押同一個韻）。下列哪一位同學的作品完全符合規則？',
+        options: [
+          '陽光灑滿大操場，同學奔跑笑聲揚。拍皮球，跳繩忙，鐘聲響起進課堂。',
+          '下課鐘聲叮噹響，大家衝出教室外。玩鬼抓人，打躲避球，快樂時光真短暫。',
+          '藍天白雲微風吹，操場草地綠油油。盪鞦韆，溜滑梯，下課十分真快樂。',
+          '教室外面好熱鬧，大家一起玩遊戲。你追我跑，哈哈大笑，真希望永遠不上課。'
+        ],
+        answer: 0,
+        explain: '選項 (A) 符合 7-7-3-3-7 字數結構，且「場、揚、忙、堂」皆押 ㄤ 韻。(C) 雖字數正確但完全未押韻；(B)(D) 中間字數為 4-4 句且未押韻。'
+      },
+      {
+        category: '歷代填詞接力',
+        question: '閱讀張松齡、蘇軾與朱敦儒三人填寫的《漁歌子》及賞析後，下列關於這三位詞人作品「賞析特色」的配對，何者完全正確？',
+        options: [
+          '張松齡：將春雨桃花改寫為秋日蘆花洲，展現開闊灑脫的氣勢。',
+          '朱敦儒：擔心弟弟在外淋雨漂泊，以「狂風浪起且須還」勸他回家。',
+          '蘇軾：釣到叫不出名字的魚便拿去換酒喝，展現隨遇而安的生活態度。',
+          '朱敦儒：釣到不識名的魚便拿去換酒、醉了再睡醒，延續不在乎得失的隱逸精神。'
+        ],
+        answer: 3,
+        explain: '朱敦儒寫下「釣得魚兒不識名，換將酒去醉還醒」，展現不在乎得失的隱逸日常。(A) 是蘇軾；(B) 是張松齡；(C) 張冠李戴成蘇軾。'
+      },
+      {
+        category: '跨文本情感對比',
+        question: '比較張志和原詞「斜風細雨不須歸」與哥哥張松齡所填的「狂風浪起且須還」，下列對比分析何者最為恰當？',
+        options: [
+          '兩人對天氣的感受與立場不同：弟弟沉醉於微風細雨的自然之美而不願離去，哥哥則出於關愛，提醒弟弟風浪變大時仍應返家。',
+          '哥哥張松齡認為弟弟的釣魚技術太差，因此嚴厲責罵他不要再留在太湖邊浪費時間。',
+          '弟弟張志和因為遇到狂風大浪、船隻受損而無法回家，只好無奈地繼續留在江邊。',
+          '兩人皆在詞中強烈表達渴望重返朝廷當官的決心，認為隱居生活太過無聊。'
+        ],
+        answer: 0,
+        explain: '弟弟眼裡是浪漫的「斜風細雨」，哥哥心裡掛念的卻是「狂風浪起」，一來一往展現了極為溫馨的兄弟情誼。'
+      },
+      {
+        category: '博物館策展情境',
+        question: '文學博物館打算舉辦《唐代江畔的兩種靈魂》沉浸式特展，並置張志和《漁歌子》（甲）與柳宗元〈江雪〉（乙）。下列哪一組展區感官設計最符合文本細節？',
+        options: [
+          '甲展區播放狂風暴雨與雷鳴聲；乙展區播放群鳥齊鳴與流水潺潺聲。',
+          '甲展區採用暖色調粉綠燈光與微風水霧；乙展區採用冷白聚光燈與極度安靜的無聲空間。',
+          '甲展區擺放厚重的毛皮大衣與火爐；乙展區擺放盛開的桃花樹與成群的游魚。',
+          '兩個展區都設計成熱鬧的市集場景，展現唐代漁村商業繁榮的景象。'
+        ],
+        answer: 1,
+        explain: '《漁歌子》有桃花、青綠簑笠與微風細雨；〈江雪〉則是「鳥飛絕、人蹤滅」的純白寒寂，因此冷白燈光與無聲空間最為精準。'
+      },
+      {
+        category: '詩人心聲推論',
+        question: '若展覽現場設置「詩人心聲留言牆」，為兩位簑笠翁寫下最貼近他們內心獨白的標語，下列哪一組配對最能展現兩首作品的核心精神？',
+        options: [
+          '《漁歌子》：「天地這麼大，何處不是家？細雨微風正是好時光。」／〈江雪〉：「就算世界冰封、無人理解，我依然堅守自己的節操。」',
+          '《漁歌子》：「今天運氣真差，下起雨來一條魚都釣不到。」／〈江雪〉：「趁著下雪天沒人搶地盤，今天一定能大豐收。」',
+          '《漁歌子》：「真想趕快回家躲雨，外面的風景一點也不好看。」／〈江雪〉：「好冷啊！真希望現在能立刻回到京城當大官。」',
+          '《漁歌子》：「為了生活不得不冒雨工作，漁夫真是辛苦。」／〈江雪〉：「這裡風景真溫暖，最適合邀請三五好友來賞雪。」'
+        ],
+        answer: 0,
+        explain: '《漁歌子》的「不須歸」展現自在灑脫的隱逸之樂；〈江雪〉的「獨釣寒江雪」象徵柳宗元遭貶謫後孤傲高潔、不屈不撓的風骨。'
+      }
+    ];
+
+    let qIndex = 0;
+    let score = 0;
+    const letters = ['A', 'B', 'C', 'D'];
+    const quizActive = document.getElementById('quiz-active');
+    const quizResult = document.getElementById('quiz-result');
+    const qProgressText = document.getElementById('quiz-progress-text');
+    const qScoreBadge = document.getElementById('quiz-score-badge');
+    const progressFill = document.getElementById('progress-fill');
+    const qCategory = document.getElementById('quiz-category');
+    const qQuestion = document.getElementById('quiz-question');
+    const qOptions = document.getElementById('quiz-options');
+    const qFeedback = document.getElementById('quiz-feedback');
+    const nextBtn = document.getElementById('next-btn');
+
+    function loadQuestion() {
+      const item = quizData[qIndex];
+      qProgressText.textContent = `第 ${qIndex + 1} 題 ／ 共 ${quizData.length} 題`;
+      qScoreBadge.textContent = `目前得分：${score} 分`;
+      progressFill.style.width = `${((qIndex + 1) / quizData.length) * 100}%`;
+      qCategory.textContent = item.category;
+      qQuestion.textContent = item.question;
+      qFeedback.className = 'quiz-feedback';
+      qFeedback.innerHTML = '';
+      nextBtn.style.display = 'none';
+
+      qOptions.innerHTML = item.options.map((opt, idx) => `
+        <button class="option-btn" data-idx="${idx}" type="button">
+          <span class="option-letter">${letters[idx]}</span>
+          <span>${opt}</span>
+        </button>
+      `).join('');
+
+      qOptions.querySelectorAll('.option-btn').forEach(btn => {
+        btn.addEventListener('click', () => handleAnswer(parseInt(btn.dataset.idx, 10)));
+      });
+    }
+
+    function handleAnswer(selectedIdx) {
+      const item = quizData[qIndex];
+      const allBtns = qOptions.querySelectorAll('.option-btn');
+      allBtns.forEach(b => b.disabled = true);
+
+      const isRight = selectedIdx === item.answer;
+      if (isRight) {
+        score += 20;
+        allBtns[selectedIdx].classList.add('correct');
+        qFeedback.className = 'quiz-feedback show ok';
+        qFeedback.innerHTML = `<strong>✔ 答對了！</strong>${item.explain}`;
+      } else {
+        allBtns[selectedIdx].classList.add('wrong');
+        allBtns[item.answer].classList.add('correct');
+        qFeedback.className = 'quiz-feedback show no';
+        qFeedback.innerHTML = `<strong>✘ 再看仔細一點喔！正確答案是 (${letters[item.answer]})。</strong><br>${item.explain}`;
+      }
+
+      qScoreBadge.textContent = `目前得分：${score} 分`;
+      nextBtn.textContent = qIndex < quizData.length - 1 ? '下一題 →' : '查看總成績 →';
+      nextBtn.style.display = 'inline-flex';
+    }
+
+    nextBtn.addEventListener('click', () => {
+      qIndex++;
+      if (qIndex < quizData.length) {
+        loadQuestion();
+      } else {
+        quizActive.style.display = 'none';
+        quizResult.classList.add('show');
+        document.getElementById('final-score').textContent = `${score} 分`;
+        const comment = score === 100
+          ? '太厲害了！你已經完全掌握《漁歌子》的詞牌密碼與跨文本意境，根本是小小煙波釣徒！'
+          : score >= 60
+            ? '表現很棒！再回頭看看剛剛錯的題目解析，很快就能拿滿分囉！'
+            : '別氣餒！可以再點點上方的「點字解意」與「春雨／寒雪切換」，重新挑戰一次吧！';
+        document.getElementById('result-comment').textContent = comment;
+      }
+    });
+
+    document.getElementById('restart-btn').addEventListener('click', () => {
+      qIndex = 0;
+      score = 0;
+      quizResult.classList.remove('show');
+      quizActive.style.display = 'block';
+      loadQuestion();
+    });
+
+    loadQuestion();
+
+    /* ============================
+       5. Canvas 動態意境：斜風細雨、桃花瓣、寒江飛雪
+       ============================ */
+    function initHeroCanvas() {
+      const canvas = document.getElementById('hero-canvas');
+      const ctx = canvas.getContext('2d');
+      let w, h;
+      const drops = [];
+      const petals = [];
+
+      function resize() {
+        w = canvas.width = canvas.offsetWidth;
+        h = canvas.height = canvas.offsetHeight;
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      for (let i = 0; i < 42; i++) {
+        drops.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          len: 12 + Math.random() * 14,
+          speed: 2.2 + Math.random() * 2.2
+        });
+      }
+      for (let i = 0; i < 16; i++) {
+        petals.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: 3.5 + Math.random() * 3.5,
+          vx: -0.6 - Math.random() * 0.7,
+          vy: 0.55 + Math.random() * 0.65,
+          angle: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 0.03
+        });
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        // 斜風細雨
+        ctx.strokeStyle = 'rgba(78, 128, 97, 0.22)';
+        ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        for (const d of drops) {
+          ctx.moveTo(d.x, d.y);
+          ctx.lineTo(d.x - d.len * 0.35, d.y + d.len);
+          d.x -= d.speed * 0.35;
+          d.y += d.speed;
+          if (d.y > h) { d.y = -20; d.x = Math.random() * (w + 100); }
+        }
+        ctx.stroke();
+
+        // 飄落桃花瓣
+        for (const p of petals) {
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.angle);
+          ctx.fillStyle = 'rgba(223, 138, 146, 0.45)';
+          ctx.beginPath();
+          ctx.ellipse(0, 0, p.r, p.r * 0.58, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+          p.x += p.vx;
+          p.y += p.vy;
+          p.angle += p.spin;
+          if (p.y > h + 15 || p.x < -15) {
+            p.y = -10;
+            p.x = Math.random() * (w + 80);
+          }
+        }
+        requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    function initRealmCanvas() {
+      const canvas = document.getElementById('realm-canvas');
+      const ctx = canvas.getContext('2d');
+      let w, h;
+      const particles = [];
+
+      function resize() {
+        w = canvas.width = canvas.offsetWidth;
+        h = canvas.height = canvas.offsetHeight;
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      for (let i = 0; i < 45; i++) {
+        particles.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: 1.5 + Math.random() * 2.5,
+          speed: 1 + Math.random() * 1.8,
+          drift: (Math.random() - 0.5) * 0.6
+        });
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        if (realmMode === 'spring') {
+          ctx.strokeStyle = 'rgba(78, 128, 97, 0.22)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          for (const p of particles) {
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(p.x - 4, p.y + 12);
+            p.x -= p.speed * 0.4;
+            p.y += p.speed * 1.6;
+            if (p.y > h) { p.y = -15; p.x = Math.random() * (w + 60); }
+          }
+          ctx.stroke();
+        } else {
+          ctx.fillStyle = 'rgba(236, 245, 252, 0.72)';
+          for (const p of particles) {
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fill();
+            p.x += p.drift;
+            p.y += p.speed * 0.7;
+            if (p.y > h) { p.y = -8; p.x = Math.random() * w; }
+            if (p.x > w) p.x = 0;
+            if (p.x < 0) p.x = w;
+          }
+        }
+        requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    initHeroCanvas();
+    initRealmCanvas();
+  </script>
+</body>
+</html>
