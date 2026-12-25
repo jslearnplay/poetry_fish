@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《漁歌子》數位江南水彩畫卷｜課內互動學習網頁</title>
+
+  <!-- Google Fonts: Noto Serif TC & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#faf7f0',
+            card: '#fffdf9',
+            ink: '#253439',
+            muted: '#5c6f74',
+            xisai: '#2e5c6e',
+            xisaiLight: '#e7f1f4',
+            bamboo: '#4e8061',
+            bambooLight: '#eaf4ee',
+            peach: '#df8a92',
+            peachLight: '#fdf0f1',
+            seal: '#b84a4a',
+            gold: '#c59b5f',
+          },
+          fontFamily: {
+            serif: ['"Noto Serif TC"', 'serif'],
+            sans: ['"Noto Sans TC"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 12px 32px rgba(37, 52, 57, 0.07)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* 宣紙水彩微光背景與平滑淡入動畫 */
+    body {
+      background-color: #faf7f0;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(223, 138, 146, 0.08) 0%, transparent 38%),
+        radial-gradient(circle at 88% 35%, rgba(78, 128, 97, 0.08) 0%, transparent 42%),
+        radial-gradient(circle at 50% 85%, rgba(46, 92, 110, 0.06) 0%, transparent 45%);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-fade {
+      animation: fadeIn 0.35s ease forwards;
+    }
+
+    /* 色彩尋寶光暈樣式 */
+    .glow-white {
+      background-color: #eef6fa !important;
+      color: #1f4e63 !important;
+      box-shadow: 0 0 0 4px rgba(155, 202, 224, 0.45);
+      border-bottom-color: #4a90b0 !important;
+    }
+    .glow-pink {
+      background-color: #fde8eb !important;
+      color: #b64656 !important;
+      box-shadow: 0 0 0 4px rgba(223, 138, 146, 0.42);
+      border-bottom-color: #df8a92 !important;
+    }
+    .glow-cyan {
+      background-color: #e1f2f0 !important;
+      color: #1d6b66 !important;
+      box-shadow: 0 0 0 4px rgba(72, 160, 152, 0.35);
+      border-bottom-color: #2f8a83 !important;
+    }
+    .glow-green {
+      background-color: #e5f4e9 !important;
+      color: #2d6a43 !important;
+      box-shadow: 0 0 0 4px rgba(78, 128, 97, 0.38);
+      border-bottom-color: #4e8061 !important;
+    }
+  </style>
+</head>
+<body class="font-sans text-ink min-h-screen flex flex-col overflow-x-hidden leading-relaxed">
+
+  <!-- 自訂訊息提示條（取代 alert） -->
+  <div id="toast-box" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-ink text-card text-sm px-5 py-3 rounded-full shadow-lg transition-opacity duration-300"></div>
+
+  <!-- 頂部 Sticky 導覽列 -->
+  <nav class="sticky top-0 z-40 bg-paper/90 backdrop-blur-md border-b border-xisai/15 px-4 sm:px-6 py-3">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <button type="button" onclick="switchModule('module-1')" class="flex items-center gap-2.5 text-xisai font-serif font-black text-lg sm:text-xl tracking-wider cursor-pointer">
+        <span class="inline-flex items-center justify-center w-7 h-7 rounded-md bg-seal text-card text-sm font-bold shadow-sm">漁</span>
+        <span>《漁歌子》課內畫卷</span>
+      </button>
+
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2" role="tablist" aria-label="課內模組切換">
+        <button type="button" role="tab" data-target="module-1" class="nav-tab-btn px-3.5 py-1.5 rounded-full text-sm font-bold transition-all bg-xisai text-white shadow-sm">
+          1. 詩境解意與朗讀
+        </button>
+        <button type="button" role="tab" data-target="module-2" class="nav-tab-btn px-3.5 py-1.5 rounded-full text-sm font-medium text-muted hover:bg-xisaiLight hover:text-xisai transition-all">
+          2. 賞析重點與詞牌格律
+        </button>
+        <button type="button" role="tab" data-target="module-3" class="nav-tab-btn px-3.5 py-1.5 rounded-full text-sm font-medium text-muted hover:bg-xisaiLight hover:text-xisai transition-all">
+          3. 課內基礎闖關
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero 卷首區（精簡高度 + 斜風細雨與桃花瓣 Canvas） -->
+  <header class="relative overflow-hidden border-b border-xisai/15 bg-gradient-to-b from-[#eaf2f0] via-[#f5f2e9] to-paper py-9 sm:py-11 px-4 text-center">
+    <canvas id="hero-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
+    <div class="relative z-10 max-w-2xl mx-auto">
+      <span class="inline-block px-3.5 py-1 rounded-full bg-card/85 border border-bamboo/30 text-bamboo text-xs sm:text-sm font-medium tracking-widest mb-3">
+        數位江南水彩畫卷・課內精讀
+      </span>
+      <h1 class="font-serif text-3xl sm:text-5xl font-black text-xisai tracking-[0.2em] mb-1.5">漁歌子</h1>
+      <div class="font-serif text-base sm:text-lg text-muted tracking-widest mb-3">【唐】張志和</div>
+      <p class="text-sm sm:text-base text-muted max-w-xl mx-auto">
+        短短二十七字，勾勒江南春雨中的白鷺、桃花、青笠與綠簑。請由上方分頁切換三大模組，輕鬆讀懂、背熟並完成課內闖關！
+      </p>
+    </div>
+  </header>
+
+  <!-- 主內容區（分頁切換模式） -->
+  <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-8">
+
+    <!-- ==========================================
+         模組一：1. 詩境解意與朗讀
+         ========================================== -->
+    <section id="module-1" class="module-section animate-fade">
+      <div class="text-center mb-7">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-bambooLight text-bamboo text-xs font-bold tracking-widest mb-2">模組一・讀懂課文</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-xisai tracking-wide mb-1.5">詩境解意與朗讀</h2>
+        <p class="text-sm sm:text-base text-muted max-w-xl mx-auto">
+          點擊詞句中的虛線詞彙查看注音與釋義，或使用「色彩尋寶」發掘張志和筆下的春日調色盤。
+        </p>
+      </div>
+
+      <div class="bg-card border border-xisai/15 rounded-2xl shadow-soft p-5 sm:p-8">
+        <!-- 吉卜力水彩插畫預留區（16:9，無上傳按鈕） -->
+        <div class="relative w-full aspect-video rounded-2xl overflow-hidden border border-xisai/20 bg-gradient-to-br from-[#e5f0ec] via-[#f7efe8] to-[#e6eef2] mb-7 shadow-inner">
+          <img
+            src="yugezi.jpg"
+            alt="《漁歌子》吉卜力水彩意境插畫"
+            class="w-full h-full object-cover block"
+            onerror="this.style.display='none'; document.getElementById('art-fallback').classList.remove('hidden'); document.getElementById('art-fallback').classList.add('flex');"
+          />
+          <div id="art-fallback" class="hidden absolute inset-0 flex-col items-center justify-center p-6 text-center text-xisai bg-gradient-to-b from-[#eef5f3] to-[#faf6ee]">
+            <svg class="w-28 sm:w-36 h-auto mb-3 opacity-80" viewBox="0 0 160 95" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M8 76 Q46 22 84 52 T152 62 L152 88 L8 88 Z" fill="#9bc0b4" opacity="0.55" />
+              <path d="M40 80 Q84 34 128 72 L128 88 L40 88 Z" fill="#5e917d" opacity="0.45" />
+              <path d="M18 82 Q80 73 142 82" stroke="#2e5c6e" stroke-width="2" stroke-linecap="round" />
+              <path d="M96 74 L122 74 L117 80 L101 80 Z" fill="#6b5848" />
+              <path d="M48 28 Q54 21 60 27 Q66 21 72 28" stroke="#2e5c6e" stroke-width="2" stroke-linecap="round" />
+              <circle cx="30" cy="26" r="5" fill="#df8a92" opacity="0.7" />
+              <circle cx="132" cy="30" r="4" fill="#df8a92" opacity="0.55" />
+              <circle cx="22" cy="40" r="3" fill="#df8a92" opacity="0.45" />
+            </svg>
+            <div class="font-serif text-base sm:text-xl font-bold tracking-wider mb-2">《漁歌子》吉卜力水彩意境插畫預留區</div>
+            <div class="text-xs sm:text-sm text-muted bg-card/85 px-4 py-1.5 rounded-full border border-dashed border-xisai/30">
+              將插畫圖片命名為 yugezi.jpg 並放在與本網頁相同資料夾即可顯示
+            </div>
+          </div>
+        </div>
+
+        <!-- 互動課文與註釋小卡 -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+          <!-- 左側：朗讀控制、原文、色彩尋寶、翻譯 -->
+          <div class="lg:col-span-7">
+            <!-- 控制列 -->
+            <div class="flex flex-wrap items-center gap-2.5 pb-5 mb-5 border-b border-dashed border-xisai/15">
+              <button id="tts-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-xisai hover:bg-[#234857] text-white text-sm font-medium transition-all shadow-sm cursor-pointer">
+                <span id="tts-icon">▶</span>
+                <span id="tts-label">朗讀全詞</span>
+              </button>
+
+              <button id="toggle-trans-btn" type="button" class="px-4 py-2 rounded-full bg-white border border-xisai/20 hover:bg-xisaiLight text-ink text-sm font-medium transition-all cursor-pointer">
+                顯示白話翻譯
+              </button>
+            </div>
+
+            <!-- 互動原文 -->
+            <div class="font-serif text-2xl sm:text-3xl leading-[2.4] tracking-[0.14em] text-ink py-2">
+              <div>
+                <span class="term inline-block cursor-pointer px-1 rounded-lg border-b-2 border-dashed border-xisai/35 hover:bg-xisaiLight hover:text-xisai transition-all" data-key="xisai">西塞山</span>前<span class="term inline-block cursor-pointer px-1 rounded-lg border-b-2 border-dashed border-xisai/35 hover:bg-xisaiLight hover:text-xisai transition-all" data-key="bailu" data-color="white">白鷺</span>飛，
+              </div>
+              <div>
+                <span class="term inline-block cursor-pointer px-1 rounded-lg border-b-2 border-dashed border-xisai/35 hover:bg-xisaiLight hover:text-xisai transition-all" data-key="taohua" data-color="pink">桃花</span>流水<span class="term inline-block cursor-pointer px-1 rounded-lg border-b-2 border-dashed border-xisai/35 hover:bg-xisaiLight hover:text-xisai transition-all" data-key="guiyu">鱖魚</span>肥。
+              </div>
+              <div>
+                <span class="term inline-block cursor-pointer px-1 rounded-lg border-b-2 border-dashed border-xisai/35 hover:bg-xisaiLight hover:text-xisai transition-all" data-key="ruoli" data-color="cyan">青箬笠</span>，<span class="term inline-block cursor-pointer px-1 rounded-lg border-b-2 border-dashed border-xisai/35 hover:bg-xisaiLight hover:text-xisai transition-all" data-key="suoyi" data-color="green">綠簑衣</span>，
+              </div>
+              <div>
+                <span class="term inline-block cursor-pointer px-1 rounded-lg border-b-2 border-dashed border-xisai/35 hover:bg-xisaiLight hover:text-xisai transition-all" data-key="xiefeng">斜風細雨</span><span class="term inline-block cursor-pointer px-1 rounded-lg border-b-2 border-dashed border-xisai/35 hover:bg-xisaiLight hover:text-xisai transition-all" data-key="buxugui">不須歸</span>。
+              </div>
+            </div>
+
+            <!-- 色彩尋寶 -->
+            <div class="flex flex-wrap items-center gap-2 mt-4">
+              <span class="text-sm font-medium text-muted mr-1">色彩尋寶：</span>
+              <button type="button" data-color="white" class="swatch-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-xisai/20 text-sm hover:shadow-sm transition-all cursor-pointer">
+                <span class="w-3.5 h-3.5 rounded-full bg-[#f8fcff] border border-black/15"></span>白
+              </button>
+              <button type="button" data-color="pink" class="swatch-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-xisai/20 text-sm hover:shadow-sm transition-all cursor-pointer">
+                <span class="w-3.5 h-3.5 rounded-full bg-[#f2a6ae] border border-black/15"></span>粉紅
+              </button>
+              <button type="button" data-color="cyan" class="swatch-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-xisai/20 text-sm hover:shadow-sm transition-all cursor-pointer">
+                <span class="w-3.5 h-3.5 rounded-full bg-[#56a39c] border border-black/15"></span>青
+              </button>
+              <button type="button" data-color="green" class="swatch-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-xisai/20 text-sm hover:shadow-sm transition-all cursor-pointer">
+                <span class="w-3.5 h-3.5 rounded-full bg-[#5a966f] border border-black/15"></span>綠
+              </button>
+              <button type="button" data-color="all" class="swatch-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-xisai/20 text-sm hover:shadow-sm transition-all cursor-pointer">
+                全部點亮
+              </button>
+            </div>
+
+            <!-- 白話翻譯摺疊盒 -->
+            <div id="translation-box" class="hidden mt-5 p-4 rounded-xl bg-[#f6f2e8] border-l-4 border-bamboo text-sm sm:text-base text-ink animate-fade">
+              <strong class="text-bamboo">白話翻譯：</strong>西塞山前，白鷺在天空中自由飛翔；江邊桃花盛開、春水漲滿，水裡的鱖魚正肥美。頭戴青色的竹笠，身披綠色的簑衣，就算在微風細雨之中，我也不想回家呢！
+            </div>
+          </div>
+
+          <!-- 右側：宣紙點字解意小卡 -->
+          <aside class="lg:col-span-5 bg-gradient-to-b from-[#fcfaf4] to-[#f5f0e4] border border-gold/35 rounded-2xl p-6 min-h-[260px] flex flex-col justify-center">
+            <span class="self-start text-xs font-bold text-[#8f6b32] bg-gold/20 px-3 py-1 rounded-full mb-3">點字解意小卡</span>
+            <div id="note-word" class="font-serif text-2xl font-black text-xisai mb-1">西塞山</div>
+            <div id="note-zhuyin" class="text-sm font-medium text-bamboo mb-3">ㄒㄧ　ㄙㄞˋ　ㄕㄢ</div>
+            <div id="note-desc" class="text-sm sm:text-base text-ink mb-3">位於今浙江省湖州市吳興區西面，是風景秀麗的江南水鄉名山。</div>
+            <div id="note-tip" class="text-xs sm:text-sm text-muted pt-3 border-t border-dashed border-xisai/20">
+              💡 畫面視角從遠方的「靜山」展開，襯托前方展翅高飛的白鷺，呈現動靜相襯的美感。
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- 模組底部導覽 -->
+      <div class="flex justify-end mt-6">
+        <button type="button" onclick="switchModule('module-2')" class="px-5 py-2.5 rounded-full bg-xisai hover:bg-[#234857] text-white text-sm font-medium shadow-sm transition-all cursor-pointer">
+          前往模組二：賞析重點與詞牌格律 →
+        </button>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         模組二：2. 賞析重點與詞牌格律
+         ========================================== -->
+    <section id="module-2" class="module-section hidden animate-fade">
+      <div class="text-center mb-7">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-bambooLight text-bamboo text-xs font-bold tracking-widest mb-2">模組二・吃透課內重點</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-xisai tracking-wide mb-1.5">賞析重點與詞牌格律</h2>
+        <p class="text-sm sm:text-base text-muted max-w-xl mx-auto">
+          掌握 27 字的詞牌節奏與三大賞析焦點，深入體會《漁歌子》的聲韻節奏與隱逸心境！
+        </p>
+      </div>
+
+      <div class="space-y-6">
+        <!-- 1. 詞牌格律密碼 -->
+        <div class="bg-card border border-xisai/15 rounded-2xl shadow-soft p-5 sm:p-8">
+          <h3 class="font-serif text-xl font-bold text-xisai text-center mb-4">詞牌格律密碼</h3>
+
+          <div class="flex flex-wrap justify-center gap-2.5 mb-6">
+            <span class="px-3.5 py-1.5 rounded-full bg-xisaiLight text-xisai text-xs sm:text-sm font-bold">體製：單調小令（27字）</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-xisaiLight text-xisai text-xs sm:text-sm font-bold">句式：7 － 7 － 3 － 3 － 7</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-peachLight text-[#a93f4b] text-xs sm:text-sm font-bold">押韻：第 1、2、5 句押ㄟ韻</span>
+          </div>
+
+          <div class="flex flex-col items-center gap-3">
+            <!-- 第 1 句：7 字（飛押韻） -->
+            <div class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
+              <span class="w-full sm:w-14 text-center sm:text-right text-xs font-bold text-muted mr-0 sm:mr-1">7 字</span>
+              <span class="w-9 h-9 sm:w-11 sm:h-11 inline-flex items-center justify-center rounded-xl bg-[#f8f5ec] border border-xisai/20 font-serif text-lg sm:text-xl font-bold">西</span>
+              <span class="w-9 h-9 sm:w-11 sm:h-11 inline-flex items-center justify-center rounded-xl bg-[#f8f5ec] border border-xisai/20 font-serif text-lg sm:text-xl font-bold">塞</span>
+              <span class="w-9 h-9 sm:w-11 sm:h-11 inline-flex items-center justify-center rounded-xl bg-[#f8f5ec] border border-xisai/20 font-serif text-lg sm:text-xl font-bold">山</span>
+              <span class="w-9 h-9 sm:w-11 sm:h-11 inline-flex items-center justify-center rounded-xl bg-[#f8f5ec] border border-xisai/20 font-serif text-lg sm:text-xl font-bold">前</span>
+              <span class="w-9 h-9 sm:w-11 sm:h-11 inline-flex items-center justify-center rounded-xl bg-[#f8f5ec] border border-xisai/20 font-serif text-lg sm:text-xl font-bold">白</span>
+              <span class="w-9 h-9 sm:w-11 sm:h-11 inline-flex items-center justify-center rounded-xl bg-[#f8f5ec] border border-xisai/20 font-serif text-lg sm:text-xl font-bold">鷺</span>
+              <span class="relative w-9 h-9 sm:w-11 sm:h-11 inline-flex items-center justify-center rounded-xl bg-peachLight border border-peach text-[#a93f4b] font-serif text-lg sm:text-xl font-bold">
+                飛
+                <span class="absolute -top-2 -right-1.5 w-4 h-4 rounded-full bg-seal text-white font-sans text-[10px] flex items-center justify-center">韻</span>
+              </span>
+            </div>
+
+            <!-- 第 2 句：7 字（肥押韻） -->
+            <div class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
+              <span class="w-full sm:w-14 text-center sm:text-right text-xs font-bold text-muted mr-0 sm:mr-1">7 字</span>
+              <span class="w-9 h-9 sm:w-11 sm:h-11 inline-flex items-center justify-center rounded-xl bg-[#f8f5ec] border border-xisai/20 font-serif text-lg sm:text-xl font-bold">桃</span>
+              <span class="w-9 h-9 sm:w-11 sm:h-11 inline-flex items-center justify-center rounded-xl bg-[#f8f5ec] border border-xisai/20 font-serif text-lg sm:text-xl font-bold">花</span>
+              <span class="w-9 h-9 sm:w-11 sm:h-11 inline-flex items-center justify-center rounded-xl bg-[#f8f5ec] border border-xisai/20 font-serif text-lg sm:text-xl font-bold">流</span>
+              <span class="w-9 h-9 sm:w-11 sm:h-11 inline-flex items-center justify-center rounded-xl bg-[#f8f5ec] border border-xisai/20 font-serif text-lg sm:text-xl font-bold">水</span>
+              <span class="w-9 h-9 sm:w-11 sm:h-11 inline-flex items-center justify-center rounded-xl bg-[#f8f5ec] border border-xisai/20 font-serif text-lg sm:text-xl font-bold">鱖</span>
+              <span class="w-9 h-9 sm:w-11 sm:h-11 inline-flex items-center justify-center rounded-xl bg-[#f8f5ec] border border-xisai/20 font-serif text-lg sm:text-xl font-bold">魚</span>
+              <span class="relative w-9 h-9 sm:w-11 sm:h-11 inline-flex items-center justify-center rounded-xl bg-peachLight border border-peach text-[#a93f4b] font-serif text-lg sm:text-xl font-bold">
+                肥
+                <span class="absolute -top-2 -right-1.5 w-4 h-4 rounded-full bg-seal text-white font-sans text-[10px] flex items-center justify-center">韻</span>
+              </span>
+            </div>
+
+            <!-- 第 3、4 句：3＋3 字（竹綠色對仗，「衣」不標紅韻） -->
+            <div class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
+              <span class="w-full sm:w-14 text-center sm:text-right text-xs font-bold text-bamboo mr-0 sm:mr-1">3＋3 字</span>
+              <span class="w-9 h-9 sm:w-11 sm:h-11 inline-flex items-center justify-center rounded-xl bg-bambooLight border border-bamboo/35 text-[#2b593d] font-serif text-lg sm:text-xl font-bold">青</span>
+              <span class="w-9 h-9 sm:w-11 sm:h-11 inline-flex items-center justify-center rounded-xl bg-bambooLight border border-bamboo/35 text-[#2b593d] font-serif text-lg sm:text-xl font-bold">箬</span>
+              <span class="w-9 h-9 sm:w-11 sm:h-11 inline-flex items-center justify-center rounded-xl bg-bambooLight border border-bamboo/35 text-[#2b593d] font-serif text-lg sm:text-xl font-bold">笠</span>
+              <span class="w-2.5 sm:w-4"></span>
+              <span class="w-9 h-9 sm:w-11 sm:h-11 inline-flex items-center justify-center rounded-xl bg-bambooLight border border-bamboo/35 text-[#2b593d] font-serif text-lg sm:text-xl font-bold">綠</span>
+              <span class="w-9 h-9 sm:w-11 sm:h-11 inline-flex items-center justify-center rounded-xl bg-bambooLight border border-bamboo/35 text-[#2b593d] font-serif text-lg sm:text-xl font-bold">簑</span>
+              <span class="w-9 h-9 sm:w-11 sm:h-11 inline-flex items-center justify-center rounded-xl bg-bambooLight border border-bamboo/35 text-[#2b593d] font-serif text-lg sm:text-xl font-bold">衣</span>
+            </div>
+
+            <!-- 第 5 句：7 字（歸押韻） -->
+            <div class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
+              <span class="w-full sm:w-14 text-center sm:text-right text-xs font-bold text-muted mr-0 sm:mr-1">7 字</span>
+              <span class="w-9 h-9 sm:w-11 sm:h-11 inline-flex items-center justify-center rounded-xl bg-[#f8f5ec] border border-xisai/20 font-serif text-lg sm:text-xl font-bold">斜</span>
+              <span class="w-9 h-9 sm:w-11 sm:h-11 inline-flex items-center justify-center rounded-xl bg-[#f8f5ec] border border-xisai/20 font-serif text-lg sm:text-xl font-bold">風</span>
+              <span class="w-9 h-9 sm:w-11 sm:h-11 inline-flex items-center justify-center rounded-xl bg-[#f8f5ec] border border-xisai/20 font-serif text-lg sm:text-xl font-bold">細</span>
+              <span class="w-9 h-9 sm:w-11 sm:h-11 inline-flex items-center justify-center rounded-xl bg-[#f8f5ec] border border-xisai/20 font-serif text-lg sm:text-xl font-bold">雨</span>
+              <span class="w-9 h-9 sm:w-11 sm:h-11 inline-flex items-center justify-center rounded-xl bg-[#f8f5ec] border border-xisai/20 font-serif text-lg sm:text-xl font-bold">不</span>
+              <span class="w-9 h-9 sm:w-11 sm:h-11 inline-flex items-center justify-center rounded-xl bg-[#f8f5ec] border border-xisai/20 font-serif text-lg sm:text-xl font-bold">須</span>
+              <span class="relative w-9 h-9 sm:w-11 sm:h-11 inline-flex items-center justify-center rounded-xl bg-peachLight border border-peach text-[#a93f4b] font-serif text-lg sm:text-xl font-bold">
+                歸
+                <span class="absolute -top-2 -right-1.5 w-4 h-4 rounded-full bg-seal text-white font-sans text-[10px] flex items-center justify-center">韻</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. 課內賞析三焦點 -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-card border border-xisai/15 rounded-2xl shadow-soft p-6">
+            <span class="inline-block text-xs font-bold text-xisai bg-xisaiLight px-3 py-1 rounded-full mb-3">賞析焦點一</span>
+            <h4 class="font-serif text-lg font-bold text-xisai mb-2">動靜相襯・遠近結合</h4>
+            <p class="text-sm text-muted leading-relaxed">
+              視角由遠景的靜山飛鷺，推進到近景的流水肥魚，最後聚焦於垂釣的漁翁本身，層次分明、生機盎然。
+            </p>
+          </div>
+          <div class="bg-card border border-bamboo/20 rounded-2xl shadow-soft p-6">
+            <span class="inline-block text-xs font-bold text-bamboo bg-bambooLight px-3 py-1 rounded-full mb-3">賞析焦點二</span>
+            <h4 class="font-serif text-lg font-bold text-bamboo mb-2">三字對仗・節奏輕快</h4>
+            <p class="text-sm text-muted leading-relaxed">
+              「青箬笠，綠簑衣」採用短促的三字句對仗，節奏明快輕盈，凸顯漁翁裝束的簡樸俐落與悠然神態。
+            </p>
+          </div>
+          <div class="bg-card border border-peach/30 rounded-2xl shadow-soft p-6">
+            <span class="inline-block text-xs font-bold text-[#a93f4b] bg-peachLight px-3 py-1 rounded-full mb-3">賞析焦點三</span>
+            <h4 class="font-serif text-lg font-bold text-[#a93f4b] mb-2">斜風細雨・不須歸</h4>
+            <p class="text-sm text-muted leading-relaxed">
+              面對微風細雨仍流連忘返，展現作者張志和淡泊名利、忘懷得失、與自然融為一體的隱逸情懷。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 模組底部導覽 -->
+      <div class="flex flex-wrap justify-between gap-3 mt-6">
+        <button type="button" onclick="switchModule('module-1')" class="px-5 py-2.5 rounded-full bg-white border border-xisai/20 hover:bg-xisaiLight text-ink text-sm font-medium transition-all cursor-pointer">
+          ← 返回模組一：詩境解意與朗讀
+        </button>
+        <button type="button" onclick="switchModule('module-3')" class="px-5 py-2.5 rounded-full bg-xisai hover:bg-[#234857] text-white text-sm font-medium shadow-sm transition-all cursor-pointer">
+          前往模組三：課內基礎闖關 →
+        </button>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         模組三：3. 課內基礎闖關（8 題）
+         ========================================== -->
+    <section id="module-3" class="module-section hidden animate-fade">
+      <div class="text-center mb-7">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-bambooLight text-bamboo text-xs font-bold tracking-widest mb-2">模組三・考穩基本功</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-xisai tracking-wide mb-1.5">課內基礎闖關（8 題）</h2>
+        <p class="text-sm sm:text-base text-muted max-w-xl mx-auto">
+          測驗字音字義、色彩意象、寫作手法與詞牌格律，滿分 100 分等你來挑戰！
+        </p>
+      </div>
+
+      <div class="bg-card border border-xisai/15 rounded-2xl shadow-soft p-5 sm:p-8">
+        <!-- 作答區 -->
+        <div id="quiz-active">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span id="quiz-progress-text" class="text-sm font-bold text-xisai">第 1 題 ／ 共 8 題</span>
+            <span id="quiz-score-badge" class="px-3.5 py-1 rounded-full bg-peachLight text-[#a93f4b] text-xs sm:text-sm font-bold">目前答對：0 題（0 分）</span>
+          </div>
+
+          <div class="w-full h-2 bg-[#ece7dc] rounded-full overflow-hidden mb-6">
+            <div id="progress-fill" class="h-full bg-gradient-to-r from-bamboo to-xisai transition-all duration-300" style="width: 12.5%;"></div>
+          </div>
+
+          <span id="quiz-category" class="inline-block px-3 py-1 rounded-full bg-xisaiLight text-xisai text-xs font-bold mb-3"></span>
+          <div id="quiz-question" class="text-base sm:text-lg font-bold text-ink mb-5 leading-relaxed"></div>
+
+          <div id="quiz-options" class="flex flex-col gap-3 mb-5"></div>
+
+          <div id="quiz-feedback" class="hidden p-4 rounded-xl text-sm leading-relaxed mb-5 animate-fade"></div>
+
+          <div class="flex justify-end">
+            <button id="next-btn" type="button" class="hidden px-5 py-2.5 rounded-full bg-xisai hover:bg-[#234857] text-white text-sm font-medium shadow-sm transition-all cursor-pointer">
+              下一題 →
+            </button>
+          </div>
+        </div>
+
+        <!-- 成績結算區 -->
+        <div id="quiz-result" class="hidden text-center py-6 animate-fade">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-bambooLight text-bamboo text-xs font-bold tracking-widest mb-2">闖關完成</span>
+          <h3 class="font-serif text-2xl font-bold text-xisai mt-1">你的課內基礎測驗戰績</h3>
+          <div id="final-score" class="font-serif text-5xl font-black text-xisai my-3">100 分</div>
+          <p id="result-detail" class="text-sm font-bold text-bamboo mb-2"></p>
+          <p id="result-comment" class="text-sm sm:text-base text-muted max-w-md mx-auto mb-6"></p>
+          <button id="restart-btn" type="button" class="px-6 py-2.5 rounded-full bg-xisai hover:bg-[#234857] text-white text-sm font-medium shadow-sm transition-all cursor-pointer">
+            ↻ 重新挑戰
+          </button>
+        </div>
+      </div>
+
+      <!-- 模組底部導覽 -->
+      <div class="flex flex-wrap justify-between gap-3 mt-6">
+        <button type="button" onclick="switchModule('module-2')" class="px-5 py-2.5 rounded-full bg-white border border-xisai/20 hover:bg-xisaiLight text-ink text-sm font-medium transition-all cursor-pointer">
+          ← 返回模組二：賞析重點與詞牌格律
+        </button>
+        <button type="button" onclick="switchModule('module-1')" class="px-5 py-2.5 rounded-full bg-white border border-xisai/20 hover:bg-xisaiLight text-ink text-sm font-medium transition-all cursor-pointer">
+          回到模組一：詩境解意與朗讀
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="text-center py-6 px-4 text-xs sm:text-sm text-muted border-t border-xisai/15 mt-auto">
+    《漁歌子》數位江南水彩畫卷｜課內互動學習網頁・【唐】張志和
+  </footer>
+
+  <script>
+    /* ============================
+       共用提示訊息（取代 alert）
+       ============================ */
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      box.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 2800);
+    }
+
+    /* ============================
+       0. 三大模組分頁切換
+       ============================ */
+    const navTabBtns = document.querySelectorAll('.nav-tab-btn');
+    const moduleSections = document.querySelectorAll('.module-section');
+
+    function switchModule(targetId) {
+      navTabBtns.forEach(btn => {
+        const isTarget = btn.dataset.target === targetId;
+        btn.classList.toggle('bg-xisai', isTarget);
+        btn.classList.toggle('text-white', isTarget);
+        btn.classList.toggle('font-bold', isTarget);
+        btn.classList.toggle('shadow-sm', isTarget);
+        btn.classList.toggle('text-muted', !isTarget);
+        btn.classList.toggle('font-medium', !isTarget);
+      });
+
+      moduleSections.forEach(sec => {
+        if (sec.id === targetId) {
+          sec.classList.remove('hidden');
+        } else {
+          sec.classList.add('hidden');
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    navTabBtns.forEach(btn => {
+      btn.addEventListener('click', () => switchModule(btn.dataset.target));
+    });
+
+    /* ============================
+       1. 模組一：點字解意、色彩尋寶、朗讀與翻譯
+       ============================ */
+    const termData = {
+      xisai: {
+        word: '西塞山',
+        zhuyin: 'ㄒㄧ　ㄙㄞˋ　ㄕㄢ',
+        desc: '位於今浙江省湖州市吳興區西面，是風景秀麗的江南水鄉名山。',
+        tip: '💡 畫面視角從遠方的「靜山」展開，襯托前方展翅高飛的白鷺，呈現動靜相襯的美感。'
+      },
+      bailu: {
+        word: '白鷺',
+        zhuyin: 'ㄅㄞˊ　ㄌㄨˋ',
+        desc: '羽毛潔白的水鳥，常在水邊棲息或低空飛翔。',
+        tip: '🎨 詞中的第一抹色彩「白」，在高空輕盈掠過，讓畫面瞬間活了起來。'
+      },
+      taohua: {
+        word: '桃花',
+        zhuyin: 'ㄊㄠˊ　ㄏㄨㄚ',
+        desc: '點出仲春時節桃花盛開、春水漲滿的「桃花汛」景象。',
+        tip: '🎨 桃花的「粉紅」點亮了整條江岸，也精準點出這首詞的季節是生機盎然的春天。'
+      },
+      guiyu: {
+        word: '鱖魚',
+        zhuyin: 'ㄍㄨㄟˋ　ㄩˊ',
+        desc: '又稱桂魚，肉質細嫩鮮美，春天桃花盛開、河水上漲時最為肥美。',
+        tip: '💡 鏡頭從高空的飛鳥拉近到水中的肥魚，展現遠近結合的空間層次。'
+      },
+      ruoli: {
+        word: '青箬笠',
+        zhuyin: 'ㄑㄧㄥ　ㄖㄨㄛˋ　ㄌㄧˋ',
+        desc: '用青色竹葉或竹篾編成的寬邊斗笠，用來遮陽擋雨。',
+        tip: '🎵 與「綠簑衣」構成輕快的三字句對仗，節奏活潑俐落，並增添「青」的色彩。'
+      },
+      suoyi: {
+        word: '綠簑衣',
+        zhuyin: 'ㄌㄩˋ　ㄙㄨㄛ　ㄧ',
+        desc: '用草或棕櫚葉編織而成的傳統防雨衣具。',
+        tip: '🎨 披上「綠」色簑衣的漁翁，幾乎與江南春天的山水草木融為一體。'
+      },
+      xiefeng: {
+        word: '斜風細雨',
+        zhuyin: 'ㄒㄧㄝˊ　ㄈㄥ　ㄒㄧˋ　ㄩˇ',
+        desc: '微風輕輕吹拂、細雨斜斜飄落的江南春雨景致。',
+        tip: '💡 並非狂風暴雨，而是帶著詩意與微涼氣息的細雨，讓人流連忘返。'
+      },
+      buxugui: {
+        word: '不須歸',
+        zhuyin: 'ㄅㄨˋ　ㄒㄩ　ㄍㄨㄟ',
+        desc: '不需要回家，指因沉醉山水美景與悠閒心境而不願歸去。',
+        tip: '✨ 全詞靈魂所在！展現張志和淡泊名利、與自然合一的豁達隱逸情懷。'
+      }
+    };
+
+    const terms = document.querySelectorAll('.term');
+    const noteWord = document.getElementById('note-word');
+    const noteZhuyin = document.getElementById('note-zhuyin');
+    const noteDesc = document.getElementById('note-desc');
+    const noteTip = document.getElementById('note-tip');
+
+    terms.forEach(el => {
+      el.addEventListener('click', () => {
+        terms.forEach(t => t.classList.remove('bg-xisaiLight', 'text-xisai'));
+        el.classList.add('bg-xisaiLight', 'text-xisai');
+        const info = termData[el.dataset.key];
+        if (info) {
+          noteWord.textContent = info.word;
+          noteZhuyin.textContent = info.zhuyin;
+          noteDesc.textContent = info.desc;
+          noteTip.textContent = info.tip;
+        }
+      });
+    });
+
+    // 色彩尋寶
+    const swatchBtns = document.querySelectorAll('.swatch-btn');
+    const colorMap = {
+      white: 'glow-white',
+      pink: 'glow-pink',
+      cyan: 'glow-cyan',
+      green: 'glow-green'
+    };
+
+    swatchBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.color;
+        const alreadyActive = btn.classList.contains('ring-2');
+
+        swatchBtns.forEach(b => b.classList.remove('ring-2', 'ring-ink', 'font-bold'));
+        terms.forEach(t => t.classList.remove('glow-white', 'glow-pink', 'glow-cyan', 'glow-green'));
+
+        if (alreadyActive) return;
+        btn.classList.add('ring-2', 'ring-ink', 'font-bold');
+
+        if (target === 'all') {
+          terms.forEach(t => {
+            if (t.dataset.color) t.classList.add(colorMap[t.dataset.color]);
+          });
+        } else {
+          terms.forEach(t => {
+            if (t.dataset.color === target) {
+              t.classList.add(colorMap[target]);
+              t.click();
+            }
+          });
+        }
+      });
+    });
+
+    // 顯示／收合白話翻譯
+    const transBtn = document.getElementById('toggle-trans-btn');
+    const transBox = document.getElementById('translation-box');
+    transBtn.addEventListener('click', () => {
+      const isHidden = transBox.classList.toggle('hidden');
+      transBtn.textContent = isHidden ? '顯示白話翻譯' : '收合白話翻譯';
+    });
+
+    // 語音朗讀（Web Speech API）
+    let currentRate = 0.95;
+    let isSpeaking = false;
+    const ttsBtn = document.getElementById('tts-btn');
+    const ttsIcon = document.getElementById('tts-icon');
+    const ttsLabel = document.getElementById('tts-label');
+    const speedBtns = document.querySelectorAll('.speed-btn');
+
+    speedBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        speedBtns.forEach(b => {
+          b.classList.remove('bg-white', 'text-xisai', 'font-bold', 'shadow-sm');
+          b.classList.add('text-muted');
+        });
+        btn.classList.add('bg-white', 'text-xisai', 'font-bold', 'shadow-sm');
+        btn.classList.remove('text-muted');
+        currentRate = parseFloat(btn.dataset.rate);
+        if (isSpeaking) {
+          stopSpeech();
+          speakPoem();
+        }
+      });
+    });
+
+    function stopSpeech() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      isSpeaking = false;
+      ttsBtn.classList.remove('bg-seal', 'hover:bg-[#9c3b3b]');
+      ttsBtn.classList.add('bg-xisai', 'hover:bg-[#234857]');
+      ttsIcon.textContent = '▶';
+      ttsLabel.textContent = '朗讀全詞';
+    }
+
+    function speakPoem() {
+      if (!('speechSynthesis' in window)) {
+        showToast('您的瀏覽器目前不支援語音朗讀功能。');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const text = '漁歌子，唐，張志和。西塞山前白鷺飛，桃花流水鱖魚肥。青箬笠，綠簑衣，斜風細雨不須歸。';
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'zh-TW';
+      utter.rate = currentRate;
+
+      const voices = window.speechSynthesis.getVoices();
+      const twVoice = voices.find(v => v.lang.includes('zh-TW')) || voices.find(v => v.lang.includes('zh'));
+      if (twVoice) utter.voice = twVoice;
+
+      utter.onstart = () => {
+        isSpeaking = true;
+        ttsBtn.classList.remove('bg-xisai', 'hover:bg-[#234857]');
+        ttsBtn.classList.add('bg-seal', 'hover:bg-[#9c3b3b]');
+        ttsIcon.textContent = '■';
+        ttsLabel.textContent = '停止朗讀';
+      };
+      utter.onend = stopSpeech;
+      utter.onerror = stopSpeech;
+      window.speechSynthesis.speak(utter);
+    }
+
+    ttsBtn.addEventListener('click', () => {
+      if (isSpeaking) stopSpeech();
+      else speakPoem();
+    });
+
+    /* ============================
+       2. 模組二：互動背誦挖空練習
+    // 語音朗讀（Web Speech API，固定正常語速 0.95）
+    const DEFAULT_SPEECH_RATE = 0.95;
+    let isSpeaking = false;
+    const ttsBtn = document.getElementById('tts-btn');
+    const ttsIcon = document.getElementById('tts-icon');
+    const ttsLabel = document.getElementById('tts-label');
+
+    function stopSpeech() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      isSpeaking = false;
+      ttsBtn.classList.remove('bg-seal', 'hover:bg-[#9c3b3b]');
+      ttsBtn.classList.add('bg-xisai', 'hover:bg-[#234857]');
+      ttsIcon.textContent = '▶';
+      ttsLabel.textContent = '朗讀全詞';
+    }
+
+    function speakPoem() {
+      if (!('speechSynthesis' in window)) {
+        showToast('您的瀏覽器目前不支援語音朗讀功能。');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const text = '漁歌子，唐，張志和。西塞山前白鷺飛，桃花流水鱖魚肥。青箬笠，綠簑衣，斜風細雨不須歸。';
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'zh-TW';
+      utter.rate = DEFAULT_SPEECH_RATE;
+
+      const voices = window.speechSynthesis.getVoices();
+      const twVoice = voices.find(v => v.lang.includes('zh-TW')) || voices.find(v => v.lang.includes('zh'));
+      if (twVoice) utter.voice = twVoice;
+
+      utter.onstart = () => {
+        isSpeaking = true;
+        ttsBtn.classList.remove('bg-xisai', 'hover:bg-[#234857]');
+        ttsBtn.classList.add('bg-seal', 'hover:bg-[#9c3b3b]');
+        ttsIcon.textContent = '■';
+        ttsLabel.textContent = '停止朗讀';
+      };
+      utter.onend = stopSpeech;
+      utter.onerror = stopSpeech;
+      window.speechSynthesis.speak(utter);
+    }
+
+    ttsBtn.addEventListener('click', () => {
+      if (isSpeaking) stopSpeech();
+      else speakPoem();
+    });
+
+    /* ============================
+       2. 模組三：課內基礎闖關（8 題）
+       ============================ */
+    const quizData = [
+      {
+        category: '字音辨識',
+        question: '下列《漁歌子》中的字詞讀音，何者完全正確？',
+        options: [
+          '「鱖」魚：ㄍㄨㄟˋ／青「箬」笠：ㄖㄨㄛˋ／綠「簑」衣：ㄙㄨㄛ',
+          '「鱖」魚：ㄐㄩㄝˊ／青「箬」笠：ㄋㄨㄛˋ／綠「簑」衣：ㄕㄨㄞ',
+          '「鱖」魚：ㄍㄨㄟˋ／青「箬」笠：ㄖㄨㄛˋ／綠「簑」衣：ㄕㄨㄞ',
+          '「鱖」魚：ㄐㄩㄝˊ／青「箬」笠：ㄖㄨㄛˋ／綠「簑」衣：ㄙㄨㄛ'
+        ],
+        answer: 0,
+        explain: '「鱖」讀作 ㄍㄨㄟˋ（又稱桂魚）；「箬」讀作 ㄖㄨㄛˋ；「簑」讀作 ㄙㄨㄛ。'
+      },
+      {
+        category: '字義理解',
+        question: '詞中「青箬笠，綠簑衣」是漁翁的防雨裝備，請問「箬笠」與「簑衣」分別是用什麼材料編織而成的？',
+        options: [
+          '獸皮與棉布',
+          '絲綢與麻繩',
+          '竹葉（或竹篾）與草（或棕櫚葉）',
+          '樹皮與羽毛'
+        ],
+        answer: 2,
+        explain: '「箬笠」是用竹葉或竹篾編成的斗笠，「簑衣」則是用草或棕櫚葉編織而成的傳統雨衣。'
+      },
+      {
+        category: '色彩意象',
+        question: '《漁歌子》以豐富的色彩勾勒出「詩中有畫」的美感，下列哪一組顏色最能精準概括詞中直接或間接呈現的視覺色調？',
+        options: [
+          '黃、橘、紫、黑',
+          '金、銀、灰、褐',
+          '紅、黃、藍、白',
+          '白、粉紅、青、綠'
+        ],
+        answer: 3,
+        explain: '詞中巧妙運用了白鷺（白）、桃花（粉紅）、箬笠（青）、簑衣（綠），呈現明快充滿生機的春日水彩畫面。'
+      },
+      {
+        category: '季節與生態',
+        question: '關於「桃花流水鱖魚肥」這句詞所蘊含的季節與生態資訊，下列分析何者最為恰當？',
+        options: [
+          '描寫深秋時節桃花凋零，魚群準備冬眠的景象。',
+          '點出仲春時節桃花盛開、河水上漲，正是鱖魚最為鮮美肥碩的時期。',
+          '形容盛夏暴雨引發洪水，將岸邊的桃花與魚群沖散。',
+          '說明寒冬初雪融化，漁夫在冰層下捕獲鱖魚的過程。'
+        ],
+        answer: 1,
+        explain: '「桃花流水」指春天桃花盛開、春水漲滿的「桃花汛」時節，此時正是鱖魚最肥美的季節。'
+      },
+      {
+        category: '寫作手法',
+        question: '《漁歌子》在寫作手法上講究「動靜相襯」與「遠近結合」。下列關於本詞空間推進順序的分析，何者正確？',
+        options: [
+          '先特寫漁翁身上的雨具，再將鏡頭拉遠至整座西塞山的全景。',
+          '全詞皆為靜態景物的白描，沒有任何飛鳥或游魚的動態描寫。',
+          '由遠景的靜山飛鷺，推進到近景的流水肥魚，最後聚焦於垂釣的漁翁本身。',
+          '透過聽覺上的雷聲與雨聲，營造出暴風雨來臨前的緊張氣氛。'
+        ],
+        answer: 2,
+        explain: '全詞視角如電影鏡頭般層層推進：先看遠方的西塞山與白鷺，再拉近到眼前的流水與肥魚，最後定格在垂釣的漁翁身上。'
+      },
+      {
+        category: '句式節奏',
+        question: '詞中「青箬笠，綠簑衣」採用了短促的三字句對仗，在閱讀節奏與表現效果上帶來了什麼作用？',
+        options: [
+          '拖慢閱讀速度，營造出沉重壓抑的悲傷氛圍。',
+          '節奏明快輕盈，凸顯出漁翁裝束的簡樸俐落與神態的悠然。',
+          '模仿狂風暴雨拍打船篷的急促聲響，令人感到驚慌。',
+          '強調漁翁裝備昂貴華麗，與周遭簡陋的環境形成對比。'
+        ],
+        answer: 1,
+        explain: '兩個三字短句並列對仗，讓節奏瞬間變得輕快跳躍，生動勾勒出漁翁穿戴雨具的俐落形象與輕鬆心境。'
+      },
+      {
+        category: '詞牌格律',
+        question: '關於《漁歌子》的字數結構與押韻規則，下列哪一項說明是正確的？',
+        options: [
+          '字數句式為「5－5－5－5」，偶數句押韻。',
+          '字數句式為「7－7－7－7」，每句皆須押韻。',
+          '字數句式為「7－7－3－3－7」，第 1、2、5 句句尾押「ㄟ」韻。',
+          '字數句式為「3－3－7－7－7」，全詞不須押韻。'
+        ],
+        answer: 2,
+        explain: '《漁歌子》共 27 字，句式為「7－7－3－3－7」，第 1、2、5 句句尾「飛、肥、歸」押「ㄟ」韻。'
+      },
+      {
+        category: '主旨與心境',
+        question: '「斜風細雨不須歸」中，漁翁面對微風細雨卻選擇「不須歸」，這背後反映出作者張志和怎樣的人生境界？',
+        options: [
+          '憂國憂民、感時傷懷的悲憤之情。',
+          '懷才不遇、渴望重返朝廷的急切心態。',
+          '畏懼風雨、無家可歸的無奈與淒涼。',
+          '淡泊名利、忘懷得失，與自然融為一體的隱逸情懷。'
+        ],
+        answer: 3,
+        explain: '面對微風細雨仍沉醉山水、連家都不願回，展現出作者淡泊名利、享受自然與自由的豁達隱逸情懷。'
+      }
+    ];
+
+    let qIndex = 0;
+    let correctCount = 0;
+    const letters = ['A', 'B', 'C', 'D'];
+
+    const quizActive = document.getElementById('quiz-active');
+    const quizResult = document.getElementById('quiz-result');
+    const qProgressText = document.getElementById('quiz-progress-text');
+    const qScoreBadge = document.getElementById('quiz-score-badge');
+    const progressFill = document.getElementById('progress-fill');
+    const qCategory = document.getElementById('quiz-category');
+    const qQuestion = document.getElementById('quiz-question');
+    const qOptions = document.getElementById('quiz-options');
+    const qFeedback = document.getElementById('quiz-feedback');
+    const nextBtn = document.getElementById('next-btn');
+
+    function loadQuestion() {
+      const item = quizData[qIndex];
+      const currentScore = Math.round((correctCount / quizData.length) * 100);
+
+      qProgressText.textContent = `第 ${qIndex + 1} 題 ／ 共 ${quizData.length} 題`;
+      qScoreBadge.textContent = `目前答對：${correctCount} 題（${currentScore} 分）`;
+      progressFill.style.width = `${((qIndex + 1) / quizData.length) * 100}%`;
+      qCategory.textContent = item.category;
+      qQuestion.textContent = item.question;
+
+      qFeedback.className = 'hidden p-4 rounded-xl text-sm leading-relaxed mb-5 animate-fade';
+      qFeedback.innerHTML = '';
+      nextBtn.classList.add('hidden');
+
+      qOptions.innerHTML = item.options.map((opt, idx) => `
+        <button type="button" data-idx="${idx}" class="option-btn w-full text-left p-4 rounded-xl border border-xisai/20 bg-white hover:border-xisai hover:bg-[#f5f9fa] transition-all flex items-start gap-3 cursor-pointer">
+          <span class="option-letter shrink-0 w-7 h-7 rounded-full bg-[#f0ece2] text-xisai font-bold text-xs inline-flex items-center justify-center mt-0.5">${letters[idx]}</span>
+          <span class="text-sm sm:text-base text-ink">${opt}</span>
+        </button>
+      `).join('');
+
+      qOptions.querySelectorAll('.option-btn').forEach(btn => {
+        btn.addEventListener('click', () => handleAnswer(parseInt(btn.dataset.idx, 10)));
+      });
+    }
+
+    function handleAnswer(selectedIdx) {
+      const item = quizData[qIndex];
+      const allBtns = qOptions.querySelectorAll('.option-btn');
+      allBtns.forEach(b => {
+        b.disabled = true;
+        b.classList.remove('cursor-pointer', 'hover:border-xisai', 'hover:bg-[#f5f9fa]');
+      });
+
+      const isRight = selectedIdx === item.answer;
+      const selectedBtn = allBtns[selectedIdx];
+      const correctBtn = allBtns[item.answer];
+
+      if (isRight) {
+        correctCount++;
+        selectedBtn.classList.add('!bg-[#e9f6ee]', '!border-[#3f8a5b]');
+        selectedBtn.querySelector('.option-letter').classList.add('!bg-[#3f8a5b]', '!text-white');
+        qFeedback.classList.remove('hidden');
+        qFeedback.classList.add('bg-[#edf7f1]', 'border-l-4', 'border-[#3f8a5b]', 'text-[#1f5133]');
+        qFeedback.innerHTML = `<strong>✔ 答對了！</strong>${item.explain}`;
+      } else {
+        selectedBtn.classList.add('!bg-[#fdeeee]', '!border-[#cf5656]');
+        selectedBtn.querySelector('.option-letter').classList.add('!bg-[#cf5656]', '!text-white');
+        correctBtn.classList.add('!bg-[#e9f6ee]', '!border-[#3f8a5b]');
+        correctBtn.querySelector('.option-letter').classList.add('!bg-[#3f8a5b]', '!text-white');
+        qFeedback.classList.remove('hidden');
+        qFeedback.classList.add('bg-[#fdf2f2]', 'border-l-4', 'border-[#cf5656]', 'text-[#8c2626]');
+        qFeedback.innerHTML = `<strong>✘ 再看仔細一點喔！正確答案是 (${letters[item.answer]})。</strong><br>${item.explain}`;
+      }
+
+      const currentScore = Math.round((correctCount / quizData.length) * 100);
+      qScoreBadge.textContent = `目前答對：${correctCount} 題（${currentScore} 分）`;
+      nextBtn.textContent = qIndex < quizData.length - 1 ? '下一題 →' : '查看總成績 →';
+      nextBtn.classList.remove('hidden');
+    }
+
+    nextBtn.addEventListener('click', () => {
+      qIndex++;
+      if (qIndex < quizData.length) {
+        loadQuestion();
+      } else {
+        const finalScore = Math.round((correctCount / quizData.length) * 100);
+        quizActive.classList.add('hidden');
+        quizResult.classList.remove('hidden');
+        document.getElementById('final-score').textContent = `${finalScore} 分`;
+        document.getElementById('result-detail').textContent = `共答對 ${correctCount} ／ ${quizData.length} 題`;
+        const comment = finalScore === 100
+          ? '太厲害了！你已經徹底掌握《漁歌子》的課內精華，滿分過關！'
+          : finalScore >= 60
+            ? '表現很棒！再回頭複習一下剛剛答錯的重點，很快就能拿滿分囉！'
+            : '別氣餒！可以回到模組一與模組二複習點字解意與賞析重點，再來挑戰一次！';
+        document.getElementById('result-comment').textContent = comment;
+      }
+    });
+
+    document.getElementById('restart-btn').addEventListener('click', () => {
+      qIndex = 0;
+      correctCount = 0;
+      quizResult.classList.add('hidden');
+      quizActive.classList.remove('hidden');
+      loadQuestion();
+    });
+
+    /* ============================
+       4. Hero Canvas：斜風細雨與飄落桃花瓣
+       ============================ */
+    function initHeroCanvas() {
+      const canvas = document.getElementById('hero-canvas');
+      const ctx = canvas.getContext('2d');
+      let w = 0;
+      let h = 0;
+      const drops = [];
+      const petals = [];
+
+      function resize() {
+        w = canvas.width = canvas.offsetWidth;
+        h = canvas.height = canvas.offsetHeight;
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+
+      for (let i = 0; i < 40; i++) {
+        drops.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          len: 12 + Math.random() * 14,
+          speed: 2 + Math.random() * 2
+        });
+      }
+
+      for (let i = 0; i < 16; i++) {
+        petals.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: 3.5 + Math.random() * 3.5,
+          vx: -0.55 - Math.random() * 0.6,
+          vy: 0.5 + Math.random() * 0.6,
+          angle: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 0.03
+        });
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, w, h);
+
+        // 斜風細雨細絲
+        ctx.strokeStyle = 'rgba(78, 128, 97, 0.22)';
+        ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        for (const d of drops) {
+          ctx.moveTo(d.x, d.y);
+          ctx.lineTo(d.x - d.len * 0.35, d.y + d.len);
+          d.x -= d.speed * 0.35;
+          d.y += d.speed;
+          if (d.y > h) {
+            d.y = -20;
+            d.x = Math.random() * (w + 100);
+          }
+        }
+        ctx.stroke();
+
+        // 緩慢飄落的粉紅桃花瓣
+        for (const p of petals) {
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.angle);
+          ctx.fillStyle = 'rgba(223, 138, 146, 0.45)';
+          ctx.beginPath();
+          ctx.ellipse(0, 0, p.r, p.r * 0.58, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+
+          p.x += p.vx;
+          p.y += p.vy;
+          p.angle += p.spin;
+          if (p.y > h + 15 || p.x < -15) {
+            p.y = -10;
+            p.x = Math.random() * (w + 80);
+          }
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      animate();
+    }
+
+    window.onload = function () {
+      loadQuestion();
+      initHeroCanvas();
+    };
+  </script>
+</body>
+</html>
